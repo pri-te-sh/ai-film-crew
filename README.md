@@ -7,6 +7,7 @@
   <a href="#experiment-1-from-a-forest-to-a-living-cell">The first film</a> ·
   <a href="#what-we-have-learned-so-far">Findings</a> ·
   <a href="#results">Results</a> ·
+  <a href="#our-conclusion">Conclusion</a> ·
   <a href="#whats-in-this-repository">What's here</a>
 </p>
 
@@ -20,7 +21,7 @@ Here is the setup. **Claude Opus is the coordinator.** It turns an idea into pre
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-> **Status, 24 December 2026:** both versions of the first film are finished. You can [download them](#results) and compare. Nobody has picked a winner yet.
+> **Status, 24 December 2026:** both versions of the first film are finished. You can [download them](#results) and compare. We haven't picked a favourite, but we do have [a conclusion](#our-conclusion): a strong coordinator makes a big difference.
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/both-films.webp" alt="Both films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
@@ -144,6 +145,22 @@ Up to six workers rendered at once on one card, so worker hours are much longer 
 <p align="center"><sub>Matching moments from the two finished films. Left: Version A. Right: Version B.</sub></p>
 
 **What still looks off to us (Claude's notes, not the verdict).** In Version A, the treetops in the dive look stiff, like a model set, and the strip of sun on the forest floor has a hard, straight edge. Version A's forest frames also had a clean-up pass after rendering to calm some shimmer. In Version B, the opening is hazy and low in contrast, a pale speckled patch crosses the leaf near the 30-second mark, and the green chloroplasts look smooth and flat at the end.
+
+## What it was like
+
+**Claude on its own.** Claude wrote the code, looked at its own test pictures and decided what to fix. It built the whole journey as one connected world early on, then spent four rounds of stills on things like shiny ferns, dark moss and cell walls that looked like plastic. It needed little steering. The person's requests were mostly about where to render, matching the film that inspired it, and skipping the preview to go straight to the final film. The late surprises were small faults between frames, which only showed up once the full render was running.
+
+**Gemini Neon, through Antigravity.** Gemini Neon wrote the scene code, and Claude looked at the renders and wrote the next job. The first big request gave us folded-paper trees and a nearly black forest floor. Smaller jobs changed that: one branch, then the light, then the ground, then the moss, the leaf and the cell. Each came with real measurements and a check to pass. It took 22 jobs, and Claude also tuned the final light, calmed some shimmer and joined the frames. The forest, the moss and the cell are still built by Gemini Neon's own code.
+
+## Our conclusion
+
+**With a stronger model as coordinator, we got a really nice film out of a model that hadn't managed it when we simply asked.**
+
+That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the finished film shows it. What it needed was a bit more guidance: someone to break the work into small pieces, look hard at every picture, and say exactly what to fix next. Claude Opus did that job, and the result went from paper trees to a finished 46-second film in under eleven hours.
+
+So before deciding that a model can't do something, it may be worth trying a better director.
+
+This is one film and one team, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, so we can't say how far it would have got without a coordinator.
 
 ## What's in this repository
 
