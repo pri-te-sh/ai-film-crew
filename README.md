@@ -21,7 +21,7 @@ Here is the setup. **Claude Opus is the coordinator.** It turns an idea into pre
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-> **Status, 24 December 2026:** both versions of the first film are finished. You can [download them](#results) and compare. We haven't picked a favourite, but we do have [a conclusion](#our-conclusion): a strong coordinator makes a big difference.
+> **Status, 24 December 2026:** both versions of the first film are finished. You can [download them](#results) and compare. Our favourite, by a little, is [Version A](#the-verdict), and [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/both-films.webp" alt="Both films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
@@ -76,7 +76,7 @@ We made the film twice from the same brief:
 | **Rendering** | Colab G4, shared with B | The same Colab G4 |
 | **The code** | [`gemini/`](films/forest-to-cell/gemini/) | [`claude/`](films/forest-to-cell/claude/) |
 
-**This is not a clean benchmark.** Version A gets a coordinator's notes and Version B doesn't. The brief also changed along the way, the two films shared one GPU, and one person will judge the outcome. Read it as a story about ways of working, not a ranking of models.
+**This is not a clean benchmark.** Version A gets a coordinator's notes and Version B doesn't. The brief also changed along the way, the two films shared one GPU, and one person judged the outcome. Read it as a story about ways of working, not a ranking of models.
 
 ## What we have learned so far
 
@@ -135,7 +135,7 @@ An agent that works for twenty minutes in silence is hard to trust and harder to
 | **Start to finished film** | About 10 h 40 min, of which Gemini was working for about 3 h 45 min | Just under 10 h, about 7 of them the final render |
 | **Final render, logged worker time** | About 46 hours | About 22 hours, repeats included |
 | **Scene code** | About 750 KB of Python, checking scripts included | About 90 KB of Python |
-| **The person's verdict** | *not yet* | *not yet* |
+| **The person's verdict** | The favourite: punchier colours, and a cell that doesn't look mechanical | The better forest: very consistent lighting and objects |
 
 Up to six workers rendered at once on one card, so worker hours are much longer than hours on the clock. The films also slowed each other down, which makes the render times a rough guide only. Together they used about 103 Colab units. We didn't measure the split.
 
@@ -144,7 +144,15 @@ Up to six workers rendered at once on one card, so worker hours are much longer 
 </p>
 <p align="center"><sub>Matching moments from the two finished films. Left: Version A. Right: Version B.</sub></p>
 
-**What still looks off to us (Claude's notes, not the verdict).** In Version A, the treetops in the dive look stiff, like a model set, and the strip of sun on the forest floor has a hard, straight edge. Version A's forest frames also had a clean-up pass after rendering to calm some shimmer. In Version B, the opening is hazy and low in contrast, a pale speckled patch crosses the leaf near the 30-second mark, and the green chloroplasts look smooth and flat at the end.
+### The verdict
+
+The person behind the project prefers **Version A, Gemini Neon directed by Claude**. The colours are punchier all the way through, and the cell structure doesn't look very mechanical.
+
+Version B, Claude's own, did the forest really well. Its lighting and its objects stay consistent, especially among the trees.
+
+### What still looks off
+
+These are Claude's notes, not part of the verdict. In Version A, the treetops in the dive look stiff, like a model set, and the strip of sun on the forest floor has a hard, straight edge. Version A's forest frames also had a clean-up pass after rendering to calm some shimmer. In Version B, the opening is hazy and low in contrast, a pale speckled patch crosses the leaf near the 30-second mark, and the green chloroplasts look smooth and flat at the end.
 
 ## What it was like
 
