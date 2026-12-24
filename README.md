@@ -22,6 +22,11 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 
 ## How the crew works
 
+<p align="center">
+  <img src="assets/juggler.svg" alt="Animation: a small fir tree in football boots and a captain's armband juggles five footballs labelled Claude, Gemini, Colab, Blender and Antigravity." width="560">
+</p>
+<p align="center"><sub>The coordinator's job, more or less.</sub></p>
+
 ```mermaid
 flowchart TB
     P["<b>A person</b><br/>has the idea, approves renders, judges the film"]
