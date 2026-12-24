@@ -14,7 +14,9 @@
 
 Can several AI models work together like a small film crew, with one directing and the others building?
 
-That is what this experiment tries out. **Claude Opus is the coordinator.** It turns an idea into precise jobs, hands them out, looks at every picture that comes back and sends notes. The **workers** write the code. One kind of worker is Claude itself. The other is **Google Antigravity**, used as a whole, so a job can go to whichever of its models suits it. **Google Colab** does the rendering on a rented GPU.
+**This is an experiment, done just for fun by an enthusiast.** It isn't a product or a research paper, only a curious person seeing what happens.
+
+Here is the setup. **Claude Opus is the coordinator.** It turns an idea into precise jobs, hands them out, looks at every picture that comes back and sends notes. The **workers** write the code. One kind of worker is Claude itself. The other is **Google Antigravity**, used as a whole, so a job can go to whichever of its models suits it. **Google Colab** does the rendering on a rented GPU.
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
@@ -146,6 +148,6 @@ Give workers a permission list that covers the job folder and nothing else. They
 
 Made with [Claude](https://claude.com), [Google Antigravity](https://antigravity.google), [Blender](https://www.blender.org) and [Google Colab](https://colab.research.google.com).
 
-This is an independent personal project. It is not affiliated with, sponsored by or endorsed by Anthropic, Google or the Blender Foundation. Product names belong to their owners.
+This is a personal project, made for fun. It is not affiliated with, sponsored by or endorsed by Anthropic, Google or the Blender Foundation. Product names belong to their owners.
 
-The code is under the [MIT licence](LICENSE): use it however you like, and keep the copyright notice. Please ask before reusing the pictures, the brief or the prompts.
+Everything in this repository, including the code, pictures, brief and prompts, is under the [MIT licence](LICENSE): use it however you like, and keep the copyright notice. That doesn't cover things we only link to, such as Anthropic's video, or other companies' names.
