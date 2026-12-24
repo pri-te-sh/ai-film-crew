@@ -148,4 +148,4 @@ Made with [Claude](https://claude.com), [Google Antigravity](https://antigravity
 
 This is an independent personal project. It is not affiliated with, sponsored by or endorsed by Anthropic, Google or the Blender Foundation. Product names belong to their owners.
 
-No licence has been chosen yet, so for now please ask before reusing the code or pictures.
+The code is under the [MIT licence](LICENSE): use it however you like, and keep the copyright notice. Please ask before reusing the pictures, the brief or the prompts.
