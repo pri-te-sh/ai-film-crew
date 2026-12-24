@@ -26,7 +26,7 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/both-films.webp" alt="Both films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
 </p>
-<p align="center"><sub>Both films side by side, each squeezed into ten seconds. Every tree, leaf and cell is made by code.</sub></p>
+<p align="center"><sub>Both films side by side, each squeezed into ten seconds. Every tree, leaf and cell is made by code. <a href="#results">Play them at normal speed</a>.</sub></p>
 
 ## How the crew works
 
@@ -123,6 +123,10 @@ Colab doesn't always have the GPU you ask for, so once we had a G4 we kept it an
 An agent that works for twenty minutes in silence is hard to trust and harder to steer. So there is a small [local dashboard](dashboard/) that lists every Antigravity thread and subagent, shows what each one is doing and the pictures it has made, and lets you write to it. The coordinator checks for those messages before it sends the next job.
 
 ## Results
+
+Both films at normal speed. Version B is six seconds shorter, so it waits on its last frame.
+
+https://github.com/user-attachments/assets/f3717a77-1c35-4d8a-8f9e-7d7b57d2cd94
 
 | | Version A: Gemini Neon, directed by Claude | Version B: Claude |
 |---|---|---|
