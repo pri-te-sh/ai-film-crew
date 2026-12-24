@@ -204,4 +204,4 @@ Made with [Claude](https://claude.com), [Google Antigravity](https://antigravity
 
 This is a personal project, made for fun. It is not affiliated with, sponsored by or endorsed by Anthropic, Google or the Blender Foundation. Product names belong to their owners.
 
-Everything in this repository, including the code, pictures, brief and prompts, is under the [MIT licence](LICENSE): use it however you like, and keep the copyright notice. That doesn't cover things we only link to, such as Anthropic's video, or other companies' names.
+Everything in this repository, including the code, pictures, brief and prompts, is under the [MIT licence](LICENSE), and so are the films on the [release page](https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell): use it however you like, and keep the copyright notice. That doesn't cover things we only link to, such as Anthropic's video, or other companies' names.
