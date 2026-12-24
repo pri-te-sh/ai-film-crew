@@ -1,0 +1,4 @@
+#!/bin/bash
+# Use this instead of /content/blender/blender: same Blender, but every frame waits for a shared slot.
+export CUDA_MPS_PIPE_DIRECTORY=/tmp/mps CUDA_MPS_LOG_DIRECTORY=/tmp/mpslog
+exec /content/blender/blender -b --factory-startup --python /content/queue/slot_hook.py "$@"

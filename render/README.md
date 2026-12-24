@@ -6,6 +6,7 @@ Workers never render. They write code and a job script, and the job runs on a Go
 |---|---|
 | [`setup.sh`](setup.sh) | Installs Blender and its libraries on a fresh runtime and checks the download against a SHA-256. Takes under a minute |
 | [`run_job.sh`](run_job.sh) | Unpacks the project from `fz.zip`, runs `jobs/<name>.sh`, prints errors and saved files, zips whatever was rendered |
+| [`queue/`](queue/) | Lets two films share one GPU: six render slots, half for each film, and spare slots go to whoever is waiting |
 | [`cycles_benchmark.py`](cycles_benchmark.py) | The small test scene behind the table below |
 
 In a Colab notebook with a GPU runtime, after uploading the files to `/content`:
@@ -16,6 +17,18 @@ In a Colab notebook with a GPU runtime, after uploading the files to `/content`:
 ```
 
 A job script is a few lines that call `$BLENDER` with relative paths, so the same file works on any Linux machine with an NVIDIA GPU.
+
+## Two films on one GPU
+
+Put the files from [`queue/`](queue/) in `/content/queue` and `setup.sh` in `/content`, then:
+
+```
+!bash /content/queue/shared_setup.sh
+!python3 /content/queue/q.py submit claude test -w 3 -- bash src/my_job.sh
+!python3 /content/queue/q.py status
+```
+
+Each film has its own folder, `/content/gemini` or `/content/claude`. The names are fixed near the top of `q.py`. Commands get `$BLENDER`, which waits for a free slot before every frame, and `$SHARD` (such as `2/3`), so several copies can split the frames between them. The slots only limit how many frames render at once, so watch the memory too: these scenes needed 11 to 16 GB of GPU memory per worker.
 
 ## Which GPU
 
