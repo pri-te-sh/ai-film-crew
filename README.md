@@ -21,7 +21,7 @@ Here is the setup. **Claude Opus is the coordinator.** It turns an idea into pre
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-> **Status, 24 December 2026:** both versions of the first film are finished. You can [download them](#results) and compare. Our favourite, by a little, is [Version A](#the-verdict), and [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
+> **Status, 24 December 2026:** both versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), and [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/both-films.webp" alt="Both films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
