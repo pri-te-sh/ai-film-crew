@@ -21,6 +21,8 @@ Here is the setup. **Claude Opus is the coordinator.** It turns an idea into pre
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
+**The original idea is Claude's.** Our film follows [a zoom from a redwood forest down to the atoms](https://x.com/claudeai/status/2135097194029949001) that Claude Opus built with code and Anthropic posted on 21 December 2026. All credit for the concept goes to them. We wanted to see how close a small crew of models could get to it.
+
 > **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So far [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
 
 <p align="center">
@@ -70,7 +72,7 @@ Three habits hold it together:
 
 The film is one unbroken camera move of 40 to 46 seconds. It starts high over a mountain forest at dawn, falls between the trees to a mossy log, goes on into the moss, and comes to rest inside a single living cell 20 micrometres away. There are no cuts. The full [brief](BRIEF.md) covers the look, the biology and the rules.
 
-The idea comes from [a zoom that Anthropic posted](https://x.com/claudeai/status/2135097194029949001), from a redwood forest down to atoms. Ours takes its own route, stops at the cell, and uses none of that footage. Partway through, we did adjust both versions to follow that film's pacing and golden light more closely.
+**Credit where it's due:** the idea comes from [Anthropic's example film](https://x.com/claudeai/status/2135097194029949001), in which Claude Opus used code to build one continuous zoom from a redwood forest down to the atoms. We measured that film's pacing, brightness and golden light and used the numbers as targets, for Versions A and B partway through and for Version C from the start. Our films take their own route and stop at the cell. All their code is our crew's own, and they use none of the original footage.
 
 We made A and B side by side from the same brief. C came after them, with a brief of its own:
 
@@ -230,6 +232,8 @@ You need a coordinator that can run commands and look at images (we use Claude C
 Give workers a permission list that covers the job folder and nothing else. They run commands on your machine.
 
 ## Credits and small print
+
+**Original film and concept:** [Claude's forest-to-atoms zoom](https://x.com/claudeai/status/2135097194029949001), built by Claude Opus and posted by Anthropic. It belongs to them, and we only link to it.
 
 Made with [Claude](https://claude.com), [Google Antigravity](https://antigravity.google), [DeepSeek](https://www.deepseek.com), [Ollama](https://ollama.com), [Blender](https://www.blender.org) and [Google Colab](https://colab.research.google.com).
 
