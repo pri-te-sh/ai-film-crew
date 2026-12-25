@@ -31,7 +31,7 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 ## How the crew works
 
 <p align="center">
-  <img src="assets/juggler.svg" alt="Animation: a small fir tree in football boots and a captain's armband juggles eight footballs labelled Claude, DeepSeek V4.1 Flash, Colab, Antigravity, Ollama Cloud, Blender, DeepSeek Harness and Gemini." width="560">
+  <img src="assets/crew-juggler.svg" alt="Animation: a small fir tree in football boots and a captain's armband juggles eight footballs labelled Claude, DeepSeek V4.1 Flash, Colab, Antigravity, Ollama Cloud, Blender, DeepSeek Harness and Gemini." width="560">
 </p>
 <p align="center"><sub>The coordinator's job, more or less.</sub></p>
 
@@ -53,7 +53,7 @@ flowchart TB
     W1 -- code --> G
     W2 -- code --> G
     W3 -- code --> G
-    W3 <-- "model calls" --> O
+    O <-- "model calls" --> W3
     G -- "pictures to review" --> C
     P -.-> D
     D -.-> W2
