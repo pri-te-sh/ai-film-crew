@@ -17,17 +17,17 @@
 
 We already know that a coordinator and its workers can work together. The question here is what the best model is worth as a director. So we made the same film three ways and compared them:
 
-- **Claude Opus builds it all itself.** This is the film to compare against.
-- **Claude Opus directs, Gemini Neon builds.**
-- **Claude Opus directs, DeepSeek V4.1 Flash builds.** This is a smaller and much cheaper model.
+- **Claude Opus 5.6 builds it all itself.** This is the film to compare against.
+- **Claude Opus 5.6 directs, Gemini Neon builds.**
+- **Claude Opus 5.6 directs, DeepSeek V4.1 Flash builds.** This is a smaller and much cheaper model.
 
 **This is an experiment by Pritesh Bhavsar, an enthusiast, done just for fun.** It isn't a product or a research paper, only curiosity about what happens.
 
-Here is the setup. As the director, **Claude Opus** leaves the scene code to the worker. It turns the idea into precise jobs, looks at every picture that comes back and sends notes. It also did some [finishing work](#what-it-was-like), such as tuning the light and joining the frames. The **workers** write the code. Gemini Neon works through **Google Antigravity**. DeepSeek V4.1 Flash works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
+Here is the setup. As the director, **Claude Opus 5.6** leaves the scene code to the worker. It turns the idea into precise jobs, looks at every picture that comes back and sends notes. It also did some [finishing work](#what-it-was-like), such as tuning the light and joining the frames. The **workers** write the code. Gemini Neon works through **Google Antigravity**. DeepSeek V4.1 Flash works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-**The original idea is Claude's.** Our film follows [a zoom from a redwood forest down to the atoms](https://x.com/claudeai/status/2135097194029949001) that Claude Opus built with code and Anthropic posted on 21 December 2026. All credit for the concept goes to them.
+**The original idea is Claude's.** Our film follows [a zoom from a redwood forest down to the atoms](https://x.com/claudeai/status/2135097194029949001) that Claude Opus 5.6 built with code and Anthropic posted on 21 December 2026. All credit for the concept goes to them.
 
 > **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Pritesh's favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So with Claude directing, one film came out ahead of the one Claude built itself, and one came out behind. More in [our conclusion](#our-conclusion).
 
@@ -46,8 +46,8 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 ```mermaid
 flowchart TB
     P["<b>Pritesh</b><br/>sets the goal, approves renders, judges the film"]
-    C["<b>Claude Opus, coordinator</b><br/>writes the jobs, reviews every picture"]
-    W1["<b>Claude Opus, on its own</b><br/>builds the film to compare against"]
+    C["<b>Claude Opus 5.6, coordinator</b><br/>writes the jobs, reviews every picture"]
+    W1["<b>Claude Opus 5.6, on its own</b><br/>builds the film to compare against"]
     W2["<b>Antigravity, worker</b><br/>writes Blender code<br/>Gemini Neon now, other models as needed"]
     W3["<b>DeepSeek Harness, worker</b><br/>writes Blender code<br/>with DeepSeek V4.1 Flash"]
     O["<b>Ollama Cloud</b><br/>runs the DeepSeek V4.1 Flash model"]
@@ -78,14 +78,14 @@ Three habits hold it together:
 
 The film is one unbroken camera move of 40 to 46 seconds. It starts high over a mountain forest at dawn, falls between the trees to a mossy log, goes on into the moss, and comes to rest inside a single living cell 20 micrometres away. There are no cuts. The full [brief](BRIEF.md) covers the look, the biology and the rules.
 
-**Credit where it's due:** the idea comes from [Anthropic's example film](https://x.com/claudeai/status/2135097194029949001), in which Claude Opus used code to build one continuous zoom from a redwood forest down to the atoms. We measured that film's pacing, brightness and golden light and used the numbers as targets, for Versions A and B partway through and for Version C from the start. Our films take their own route and stop at the cell. All their code is our crew's own, and they use none of the original footage.
+**Credit where it's due:** the idea comes from [Anthropic's example film](https://x.com/claudeai/status/2135097194029949001), in which Claude Opus 5.6 used code to build one continuous zoom from a redwood forest down to the atoms. We measured that film's pacing, brightness and golden light and used the numbers as targets, for Versions A and B partway through and for Version C from the start. Our films take their own route and stop at the cell. All their code is our crew's own, and they use none of the original footage.
 
-Version B is the one to compare against: Claude Opus building the film itself. A and C show what the same model gets out of another model by directing it. We made A and B side by side from the same brief. C came after them, with a brief of its own:
+Version B is the one to compare against: Claude Opus 5.6 building the film itself. A and C show what the same model gets out of another model by directing it. We made A and B side by side from the same brief. C came after them, with a brief of its own:
 
 | | Version A | Version B | Version C |
 |---|---|---|---|
-| **Who writes the code** | Gemini Neon, through the Antigravity CLI | Claude Opus | DeepSeek V4.1 Flash, through the DeepSeek Harness and Ollama's cloud |
-| **Who directs** | Claude Opus, with asset specs and review notes | Nobody else. Claude Opus reviews its own work | Claude Opus, with measured targets and review notes |
+| **Who writes the code** | Gemini Neon, through the Antigravity CLI | Claude Opus 5.6 | DeepSeek V4.1 Flash, through the DeepSeek Harness and Ollama's cloud |
+| **Who directs** | Claude Opus 5.6, with asset specs and review notes | Nobody else. Claude Opus 5.6 reviews its own work | Claude Opus 5.6, with measured targets and review notes |
 | **Can see the other versions** | No | No | No |
 | **Rendering** | Colab G4, shared with B | The same Colab G4 | A Colab G4, shared with other work |
 | **The code** | [`gemini/`](films/forest-to-cell/gemini/) | [`claude/`](films/forest-to-cell/claude/) | [`deepseek/`](films/forest-to-cell/deepseek/) |
@@ -193,11 +193,11 @@ DeepSeek wrote all the scene code. Claude made small fixes in the job scripts, s
 
 ## Our conclusion
 
-**A frontier model can be worth as much directing as it is building. With Claude Opus directing, Gemini Neon made the film Pritesh likes best, ahead of the one Claude Opus built itself.**
+**A frontier model can be worth as much directing as it is building. With Claude Opus 5.6 directing, Gemini Neon made the film Pritesh likes best, ahead of the one Claude Opus 5.6 built itself.**
 
 Gemini Neon hadn't managed that when we simply asked.
 
-That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the finished film shows it. What it needed was a bit more guidance: someone to break the work into small pieces, look hard at every picture, and say exactly what to fix next. Claude Opus did that job, and the result went from paper trees to a finished 46-second film in under eleven hours.
+That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the finished film shows it. What it needed was a bit more guidance: someone to break the work into small pieces, look hard at every picture, and say exactly what to fix next. Claude Opus 5.6 did that job, and the result went from paper trees to a finished 46-second film in under eleven hours.
 
 So before deciding that a model can't do something, it may be worth trying a better director.
 
@@ -241,7 +241,7 @@ Give workers a permission list that covers the job folder and nothing else. They
 
 ## Credits and small print
 
-**Original film and concept:** [Claude's forest-to-atoms zoom](https://x.com/claudeai/status/2135097194029949001), built by Claude Opus and posted by Anthropic. It belongs to them, and we only link to it.
+**Original film and concept:** [Claude's forest-to-atoms zoom](https://x.com/claudeai/status/2135097194029949001), built by Claude Opus 5.6 and posted by Anthropic. It belongs to them, and we only link to it.
 
 Made with [Claude](https://claude.com), [Google Antigravity](https://antigravity.google), [DeepSeek](https://www.deepseek.com), [Ollama](https://ollama.com), [Blender](https://www.blender.org) and [Google Colab](https://colab.research.google.com).
 
