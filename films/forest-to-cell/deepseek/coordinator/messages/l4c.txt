@@ -1,0 +1,6 @@
+Second stop, a different line: src/floor_render.py line 600 in build_floor_scene: "RuntimeError: Error: ID type 'OBJECT' is not valid for an object" (logs/l4b.1.log). Each crash costs a full round, so this time:
+1. Fix it.
+2. Read build_floor_scene and everything it calls after that line to the end of the render loop, call by call, against the .rst files: property names, enum values, which data-block type goes where, read-only properties, objects linked before use, matrices set on objects already in a collection.
+3. Add a flag --smoke to floor_render.py: the same code path with 3 ferns, 20 clumps, 10 trees, one frame at 320x180 with 8 samples; and make jobs/moss_4.sh run the smoke test first and stop with a clear message if it fails. It must take under 40 s, so skip the slow island build there.
+4. In the full run, wrap each optional group (ferns, low plants, stones, litter, dead branches, haze) in its own try block that prints the full traceback with the group's name and carries on without it, so that one mistake does not cost all pictures. Ground, log, trees, sun and camera stay strict.
+Light local checks only, this Mac is a laptop someone works on. Hand over at once.

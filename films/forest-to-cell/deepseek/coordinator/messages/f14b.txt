@@ -1,0 +1,5 @@
+f14 stopped before the first picture, on the render machine:
+  File src/render.py line 1462, in _make_terrain_material: fmix, ffa, ffb, ffres = _mix_rgba(nt, 'MIX')
+  ValueError: too many values to unpack (expected 4)
+Fix it, and check every other new call since round 13 the same way: number of returned values, argument names and order, socket names and indexes of nodes, names that exist in Blender 5.2 (write a small ast check that compares the tuple length at each call of a local helper with its return statements, and run it on render.py, forest_*.py, valley_*.py, canopy_mist.py). A local compile does not find these.
+Same job file jobs/forest_14.sh, same output folder. Nothing else changes. Light local checks only: this Mac is a laptop someone works on; no Blender here. Hand over quickly.

@@ -74,6 +74,8 @@ Written by DeepSeek V4.1 Flash. `jobs/smooth_curve.py` is Claude's, and Claude a
 | `src/micro_*.py` | The moss leaf and the living cell |
 | `src/join_valley.py`, `src/join.py` | The two joins |
 | `jobs/` | Every round's script, plus the three final render jobs |
+| `coordinator/` | How DeepSeek was run: `run.sh` starts or continues a conversation in the DeepSeek Harness, and `dsh-patch.yml` points it at DeepSeek V4.1 Flash on Ollama's cloud, with web access off |
+| `coordinator/messages/` | All 47 messages Claude sent, named by turn as in the log's `stats.csv` |
 | `log/` | [The running log](deepseek/log/README.md), numbers for every turn, and pictures |
 | `work/` | The tuned light and brightness settings that the final render reads |
 

@@ -1,0 +1,5 @@
+Job f11 crashed (logs/f11.1.log): in the "CALIB NOTE: frame %d too bright (%.1f%)" print a literal % is not escaped, ValueError. No picture was rendered.
+1. Fix it, and convert all % formatting in the calibration and film render code (render.py, forest_dive_light.py, valley_render.py) to f-strings, so this cannot happen again. Then really run every calibration branch once locally without Blender, with fake measurements: too bright with sky fill at its floor, too dark, clamped, converged, not converged after 6 rounds, and the JSON writing.
+2. Wrap calibration in try/except: any error prints the traceback, takes the best values so far (or the start values) and STILL renders the final pictures.
+3. Start values are good (medians 25.9 / 32.5 / 26.0 / 27.0 / 27.0 / 28.0 against 26 / 26 / 26 / 27 / 27 / 28); only 205 needs work. Skip the three proof renders now, they are proven.
+New name: jobs/forest_12.sh, pictures in renders/f12/, frames/f12move/. Otherwise the same as forest_11. This is a small fix: hand over in a few minutes, light local checks only, this Mac is a laptop someone works on.

@@ -170,7 +170,7 @@ function drawPage() {
   const rows = (l) => h("div", { class: "agents" }, l.map((t) => h("button", { onclick: () => go({ page: "thread", thread: t.id }) },
     dot(t.state), h("span", { class: "clip" }, h("strong", {}, t.title)), h("span", { class: "soft small" }, STATES[t.state], t.state === "finished" ? [", ", ago(t.at)] : ""),
     h("span", { class: "under" }, [t.doing, t.root && base(t.root), modelName(t.model), t.kids.length && plural(t.kids.length, "subagent")].filter(Boolean).join(" · ")))));
-  document.title = "Antigravity threads";
+  document.title = "Worker threads";
   $("icon").href = icon(live(tops).length ? "#1f7fe0" : "#8a929c");
   $("main").replaceChildren(h("div", { class: "scroll" }, h("div", { class: "page" },
     h("h1", {}, live(tops).length ? `${plural(live(tops).length, "worker")} running` : "Nothing is running"),

@@ -1,0 +1,11 @@
+Very good: after 3 rounds the medians of round 10 are within 0.1 point at 172, 240, 258, 290 and 330 (logs/f10.1.log). It then stopped because of the limit rule for sun B at 172 (P95 18 points low). That rule was too strict, my mistake. Change:
+1. A key that hits its limit is clamped, prints a warning and the calibration goes on; it never stops the job. Only a knob without effect stops it.
+2. P95 is not fitted for 172 and 205 (the sun there is still mostly lamp A): ignore those two.
+3. Frame 205 is 6.5 points too BRIGHT (32.5 instead of 26) and did not move in three rounds, so its sky fill is already at the floor or sun B or fog is what lights it. Lower sun B at 205 and if needed the exposure. A median within 3 points everywhere, then finish.
+4. Always write work/dive_light.json with the best round so far after every round, and print all key values, so nothing is lost if a job stops.
+5. Always render the final pictures, whatever the calibration says, with the best values.
+Take the start values that led to round 3 (they follow from your own update formula and the numbers in the log; print them).
+
+And write the FILM RENDERER for this part, like the floor thread's jobs/floor_final.sh (read it): jobs/valley_final.sh renders frames 1 to 340 at 1920x1080 into frames/valley/NNNN.png, 96 samples (128 for frames 1 to 143 if the sky or fog shows noise), resumable, temp then rename, SHARD=i/N, no calibration, prints seconds per frame. Keep the time per 1080p frame under 60 s; print BVH/sync and sampling separately, and keep the scene in memory between frames (persistent data), rebuilding nothing that does not change.
+
+Job jobs/forest_11.sh, pictures in renders/f11/ (the same 13 frames plus 270 and 280), then as a motion check frames 143 to 148 and 200 to 205 at 640x360 into frames/f11move/ with the mean difference between neighbours. Light local checks only: this Mac is a laptop someone works on. Do not touch moss_, floor_, micro_ or path.py. Hand over quickly.

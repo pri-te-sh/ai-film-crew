@@ -1,0 +1,8 @@
+Your last reply ran out of room while you were still planning, so nothing was written. The job stands. Do it in small steps and save each file as soon as it works, in this order:
+1. src/micro_cells.py, run its checks.
+2. src/micro_mats.py: the materials (wall, chloroplast, nucleus, strand, leaf surface, dew, background).
+3. src/micro_geo.py: numpy geometry to Blender meshes (chloroplast lens, walls, nucleus, strands, dew drop, leaf).
+4. src/micro_render.py with --view, --dist, --out, --res, --samples, --device.
+5. src/measure.py and jobs/micro_1.sh, NOTES-micro.md.
+Camera advice, so you need not derive it: use a normal lens, keep the field of view fixed (the distance to the target equals roughly the width of the frame), set the focus distance to the target and choose the aperture radius directly as a fraction of the distance. In Blender the aperture radius is lens / (2 * fstop) in scene units, with lens in millimetres divided by 1000 when one unit is one metre; pick fstop from that so the blur disc of a point 15% of the distance behind the focus is about 1.5% of the frame width.
+Then compile, read your code once as a critic, and report briefly.

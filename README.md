@@ -17,7 +17,7 @@ Can several AI models work together like a small film crew, with one directing a
 
 **This is an experiment, done just for fun by an enthusiast.** It isn't a product or a research paper, only a curious person seeing what happens.
 
-Here is the setup. **Claude Opus is the coordinator.** It turns an idea into precise jobs, hands them out, looks at every picture that comes back and sends notes. The **workers** write the code. One kind of worker is Claude itself. Another is **Google Antigravity**, used as a whole, so a job can go to whichever of its models suits it. The newest is **DeepSeek**. **Google Colab** does the rendering on a rented GPU.
+Here is the setup. **Claude Opus is the coordinator.** It turns an idea into precise jobs, hands them out, looks at every picture that comes back and sends notes. The **workers** write the code. One kind of worker is Claude itself. Another is **Google Antigravity**, used as a whole, so a job can go to whichever of its models suits it. The newest is **DeepSeek V4.1 Flash**, which works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
@@ -31,7 +31,7 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 ## How the crew works
 
 <p align="center">
-  <img src="assets/juggler.svg" alt="Animation: a small fir tree in football boots and a captain's armband juggles five footballs labelled Claude, Gemini, Colab, Blender and Antigravity." width="560">
+  <img src="assets/juggler.svg" alt="Animation: a small fir tree in football boots and a captain's armband juggles eight footballs labelled Claude, DeepSeek V4.1 Flash, Colab, Antigravity, Ollama Cloud, Blender, DeepSeek Harness and Gemini." width="560">
 </p>
 <p align="center"><sub>The coordinator's job, more or less.</sub></p>
 
@@ -41,9 +41,10 @@ flowchart TB
     C["<b>Claude Opus, coordinator</b><br/>writes the jobs, reviews every picture"]
     W1["<b>Claude, worker</b><br/>writes Blender code"]
     W2["<b>Antigravity, worker</b><br/>writes Blender code<br/>Gemini Neon now, other models as needed"]
-    W3["<b>DeepSeek, worker</b><br/>writes Blender code"]
+    W3["<b>DeepSeek Harness, worker</b><br/>writes Blender code<br/>with DeepSeek V4.1 Flash"]
+    O["<b>Ollama Cloud</b><br/>runs the DeepSeek V4.1 Flash model"]
     G["<b>Google Colab GPU</b><br/>runs Blender, returns stills and logs"]
-    D["<b>Local dashboard</b><br/>watch the Antigravity workers, message them"]
+    D["<b>Local dashboard</b><br/>watch the Antigravity and DeepSeek workers, message them"]
 
     P --> C
     C -- "one job at a time" --> W1
@@ -52,16 +53,18 @@ flowchart TB
     W1 -- code --> G
     W2 -- code --> G
     W3 -- code --> G
+    W3 <-- "model calls" --> O
     G -- "pictures to review" --> C
     P -.-> D
     D -.-> W2
+    D -.-> W3
 ```
 
 Three habits hold it together:
 
 - **Workers don't mark their own homework.** The coordinator opens the full-size stills and compares them with the brief before the next job goes out.
 - **Workers write, Colab renders.** A worker finishes a job by leaving a script. The script runs on the GPU, and the pictures and logs come back.
-- **The person can step in at any time.** The dashboard shows what each Antigravity worker is doing, and a message typed there reaches the worker directly.
+- **The person can step in at any time.** The dashboard shows what each Antigravity and DeepSeek worker is doing, and a message typed there reaches the worker directly.
 
 ## Experiment 1: from a forest to a living cell
 
@@ -123,7 +126,7 @@ Colab doesn't always have the GPU you ask for, so once we had a G4 we kept it an
   <img src="assets/dashboard.jpg" alt="The dashboard. A list of threads on the left, and on the right a grid of test renders from the forest film." width="100%">
 </p>
 
-An agent that works for twenty minutes in silence is hard to trust and harder to steer. So there is a small [local dashboard](dashboard/) that lists every Antigravity thread and subagent, shows what each one is doing and the pictures it has made, and lets you write to it. The coordinator checks for those messages before it sends the next job.
+An agent that works for twenty minutes in silence is hard to trust and harder to steer. So there is a small [local dashboard](dashboard/) that lists every Antigravity and DeepSeek thread, subagents included, shows what each one is doing and the pictures it has made, and lets you write to it. The coordinator checks for those messages before it sends the next job.
 
 ## Results
 
@@ -169,7 +172,7 @@ These are Claude's notes, not part of the verdict. In Version A, the treetops in
 
 **Gemini Neon, through Antigravity.** Gemini Neon wrote the scene code, and Claude looked at the renders and wrote the next job. The first big request gave us folded-paper trees and a nearly black forest floor. Smaller jobs changed that: one branch, then the light, then the ground, then the moss, the leaf and the cell. Each came with real measurements and a check to pass. It took 22 jobs, and Claude also tuned the final light, calmed some shimmer and joined the frames. The forest, the moss and the cell are still built by Gemini Neon's own code.
 
-**DeepSeek, through its own harness.** DeepSeek takes correction well. Its first fir branch looked like a thorn bush, and one round of notes turned it into a believable fir. It fixed its own crashes quickly, often within a few minutes. Its weak spot was judging a picture. It built what the words said, and its own checks could all pass while a tree floated in the air. So it needed exact numbers, and someone to look. The hardest part was the light in the dive between the trees, which took about a dozen rounds. Four of those treated symptoms, until Claude asked for three variants side by side and the cause showed at a glance: 522 trees had been told not to cast shadows.
+**DeepSeek V4.1 Flash, through the DeepSeek Harness.** Three long conversations ran in the harness, with the model on Ollama's cloud and web access switched off. One had the camera and forest, one the moss, one the leaf and cell. DeepSeek takes correction well. Its first fir branch looked like a thorn bush, and one round of notes turned it into a believable fir. It fixed its own crashes quickly, often within a few minutes. Its weak spot was judging a picture. It built what the words said, and its own checks could all pass while a tree floated in the air. So it needed exact numbers, and someone to look. The hardest part was the light in the dive between the trees, which took about a dozen rounds. Four of those treated symptoms, until Claude asked for three variants side by side and the cause showed at a glance: 522 trees had been told not to cast shadows.
 
 DeepSeek wrote all the scene code. Claude made small fixes in the job scripts, smoothed the last part of the brightness curve and put the film together. About 98% of what DeepSeek read came from the cache, because each conversation was kept going from start to finish.
 
@@ -193,22 +196,28 @@ We reached this after the first two films. This is one film and one team, so tre
 | Path | What it is |
 |---|---|
 | [`BRIEF.md`](BRIEF.md) | The film brief |
-| [`films/forest-to-cell/`](films/forest-to-cell/) | The final code of all three versions, how to render them, and the DeepSeek log |
+| [`films/forest-to-cell/`](films/forest-to-cell/) | The final code of all three versions, how to render them, plus DeepSeek's log, its harness setup and every message Claude sent it |
 | [`prompts/`](prompts/) | The first four messages the coordinator sent to Gemini Neon, and what came back |
 | [`render/`](render/) | Blender on Colab: setup, job runner, the shared render queue, and a small GPU benchmark |
-| [`dashboard/`](dashboard/) | The local page for watching and messaging Antigravity workers (macOS, Python standard library only) |
+| [`dashboard/`](dashboard/) | The local page for watching and messaging Antigravity and DeepSeek workers (macOS, Python standard library only) |
 
 The films themselves are on the [release page](https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell), because they are too big to keep with the code.
 
 ## Try the pattern yourself
 
-You need a coordinator that can run commands and look at images (we use Claude Code), the Antigravity CLI, and somewhere to run Blender.
+You need a coordinator that can run commands and look at images (we use Claude Code), a worker, and somewhere to run Blender. For the worker we use the Antigravity CLI, or the DeepSeek Harness with the Ollama app signed in to its cloud.
 
 1. **Write a brief** with measurements in it. "Moss leaf, 3 to 5 mm long" gets further than "realistic moss".
 2. **Give the worker one asset**, a close test picture to produce, and a check it has to pass:
 
    ```bash
    agy --mode accept-edits --model gemini-4-neon-high --add-dir "$PWD" -p "$(cat job.md)"
+   ```
+
+   The same step with DeepSeek V4.1 Flash, using our [settings file and script](films/forest-to-cell/deepseek/coordinator/) copied into your job folder:
+
+   ```bash
+   coordinator/run.sh first-job job.md
    ```
 
 3. **Render its script** on a GPU. [`render/`](render/) has what we use on Colab.

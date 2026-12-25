@@ -1,0 +1,30 @@
+Your code ran first time on the GPU, under 1 s a frame. Pictures: renders/f1/*.png, open all four. Two fixes, nothing else. Rounds are quick now, so work in small steps and hand over early.
+
+A. BOUGH. The structure and curves are right, but it looks like a thorn bush: bare thick sticks with a few spikes.
+- Needles: about 8 times more. On a real fir twig they stand 1.0 to 1.4 mm apart along the twig, all round it, combed to both sides and slightly upward, so the twig itself is almost hidden from above. Side twigs then look like dense, soft, flat bottle brushes 25 to 40 mm wide. Needle 14 to 24 mm long, blunt tip, slight curve, 1.2 mm wide, flat with a groove on top and two pale lines below. No spike standing straight out.
+- Twigs: three levels, not two. Every side twig carries its own smaller twigs on both sides every 25 to 45 mm, getting shorter towards its tip, all lying in one gently drooping plane, so a bough is a layered fan with few holes: seen from above, foliage covers 65 to 80% of the bough's outline (compute this in numpy and print it). The inner 20% of the main stem is bare.
+- Thickness: main stem 16 mm at the base falling to 2 mm, side twigs 4 mm falling to 1.2 mm, small twigs 1.5 mm. Bark with fine ridges and small scars, grey-brown, not smooth clay.
+- Budget: up to 700,000 triangles a bough is fine (needles of 6 to 10 triangles), they are instanced.
+- Also write a LIGHT version of each bough for trees 25 to 120 m from the camera: same outline and colour, needles merged into short narrow strips no wider than 6 mm, at most 12,000 triangles.
+- Light of the test: brighter, a warm sun from behind left and above that makes the needle edges glow, a soft sky from above, background about 45% grey. The needles must read as deep green, fresh lighter green at the tips.
+
+B. PATH. My wording misled you: at the end the camera must be ABOVE the leaf looking DOWN at it, never below it (now it sits under the moss, looking up). And the dive falls to the ground much too far from the target. Use these values, elevation = angle of the camera above the target as seen from the target, pitch = aim relative to horizontal:
+ distance  elevation  pitch
+ 900 m     15         -5
+ 480 m     22         -6
+ 185 m     40        -38
+ 95 m      58        -58
+ 45 m      60        -60
+ 20 m      38        -36
+ 9 m        9         -3
+ 3.5 m      7         -3
+ 1.0 m     10         -8
+ 45 cm     17        -16
+ 18 cm     27        -27 (from here on the target is exactly centred)
+ 6 cm      36
+ 3 cm      41
+ 12 mm     45, then fixed to the end
+Smooth in ln(distance), monotone between these points, passing within 2 degrees. Aim change up to 1.4 degrees per frame is allowed. Also swing the azimuth gently: 12 degrees to the east of south at 900 m, easing to 0 at 9 m, smooth, with the heading following the target up to 480 m and beyond. The hero leaf then lies in the plane z = y with its upper side facing the camera, and the low sun ahead of us shines through it from behind. The world has terrain: say in NOTES.md what ground height the path assumes under the camera at each key (the target lies on a log about 0.6 m above the local ground).
+Print the table again with height and pitch at every key, and keep all other checks.
+
+jobs/forest_2.sh renders to renders/f2/: one bough whole from above at 1.6 m, one at 40 cm, one seen from below against the light at 60 cm, and the light version beside the full one at 1.6 m. Compile, run path.py, look at your own preview, and report in a few lines.

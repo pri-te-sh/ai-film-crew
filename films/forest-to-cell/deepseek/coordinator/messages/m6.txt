@@ -1,0 +1,14 @@
+Pass 5 is approved: I went through all 93 movement frames and found no jump, no flicker, and the leaf and cell match. Now the last polish and the join with the moss.
+
+A. Polish (small, change nothing else):
+1. cell_40um: the right-hand wall has thin black vertical cracks (two of them, broken lines). Probably two wall faces almost in the same place, or a gap between them. Remove them.
+2. Walls look like flat grey-green plastic strips from 170 um down. Make them paler and more translucent: light yellow-green (190,215,130 on screen) on the side of the glow, falling to (120,160,90) away from it, a soft bright line in the middle, chloroplasts behind them faintly visible, edges fading over 0.4 um instead of a hard line.
+3. Nucleus: the double ring at its edge reads as a plate. One soft edge, no inner second circle.
+
+B. THE JOIN moss to leaf. The moss thread's hero leaf (src/moss_*.py, read only, do not edit) and your leaf are the same leaf at the target. Between about 5 mm and 1.5 mm the film must go from its picture to yours without anyone noticing.
+1. Your leaf must have exactly the same outline, midrib, tip bend, edge teeth and stem side as the moss hero leaf: import its geometry function instead of rebuilding it. Same cell net at the same positions (it already uses your micro_cells net).
+2. Let micro_render.py start earlier: from the first frame where the distance is 6 mm. Use path.py for the frame numbers and print them. For distances above 1.5 mm render your leaf only, with a transparent background (film_transparent, RGBA PNG), so it can be laid over the moss frames. The brown flat background you show at frame 829 must never be seen: below the distance where the leaf fills the frame it does not matter, above it the moss frames supply it.
+3. Colour: at 5 mm your leaf must look like the moss one: sunlit from the upper left, yellow-green, matte. Between 5 and 1.5 mm it changes smoothly to your glowing look, driven by ln(distance).
+4. Write src/join.py (numpy and PIL, runs on Linux and on this Mac): reads moss frames, your RGBA frames and your opaque frames, lays yours over the moss with a weight that goes smoothly 0 to 1 between 4.5 and 2.2 mm in ln(distance), writes the joined frames, resumable. It prints the mean brightness and colour of both inside the leaf outline for each frame and the size of the remaining step between consecutive frames.
+
+jobs/micro_6.sh to renders/m6/ and frames/micro_test6/: stills cell 120, 40, 20 um; leaf RGBA at 5, 3.5, 2.5, 1.7 mm; then every 3rd frame from the 6 mm frame to 880, 960x540, 96 samples. Light local checks only, this Mac is a laptop someone works on. Compile, pyflakes, report in a few lines.

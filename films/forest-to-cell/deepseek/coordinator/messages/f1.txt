@@ -1,0 +1,18 @@
+Read BRIEF.md fully. You are the forest worker: you own src/path.py, src/render.py, src/forest_*.py, jobs/forest_*.sh and NOTES.md. A second worker builds the leaf and the cell in src/micro_*.py at the same time: never touch those files. Later jobs join the two parts.
+
+Two things in this first job, nothing more.
+
+A. src/path.py, pure Python (math only, no numpy, no bpy), the only camera in the film, in real metres, world origin = the point on the moss leaf that the film ends on (the centre of the hero cell), +Z up.
+- state(frame) for frames 1..1104, float frames allowed (motion blur), returns distance, camera position, aim direction, roll, focal length and focus distance; frame_for_distance(d) inverts it exactly.
+- Distance: fit one smooth curve of ln(distance) over time through the pacing keys in the brief, within 6% of each key, continuous in speed and acceleration, speed never above 0.95 per second (in ln units), no wobble between keys, always falling, easing to a gentle stop over the last 2 seconds. After 36 s the speed only falls.
+- Direction and aim as described under Camera in the brief. The move is over a hillside: the camera comes from the south, the low sun is ahead of it and slightly left. From 6 cm down the target sits in the centre of the frame, and from 5 mm down the camera looks along a fixed direction at the leaf, 40 to 50 degrees above horizontal, so the leaf is seen nearly face on with the sun behind it. Say in a comment which plane the leaf should lie in.
+- Limits: aim change at most 1.1 degrees per frame, roll at most 6 degrees in total and 0.15 per frame, no jump in any second difference.
+- python3 src/path.py prints the key table (time, frame, wanted and actual distance, speed), the horizon height in the frame at 900 and 480 m, and the worst per-frame changes, and exits with an error if a limit is broken.
+
+B. One conifer bough, alone. src/forest_conifer.py with the geometry in plain numpy (no bpy at import) and a small function that turns it into a Blender mesh.
+- A real fir or spruce bough, 1.2 to 1.6 m long: a woody main stem that droops and lifts again at the tip, side twigs in a flat, slightly drooping fan, each twig carrying separate needles as real mesh, 12 to 25 mm long, 1 to 1.5 mm wide, set at an angle all round and swept forward, never wider. Denser near the tips, brighter new growth at the ends, about 5% dead brown twigs, no two twigs alike. At least 3 different boughs from different seeds.
+- Material: dark blue-green needles with a small light underside, roughness 0.55 or more, some light passing through, colour varied per needle; brown rough stem.
+- src/render.py starts here as a small command-line renderer with --asset bough, --out, --res, --samples, --device (default OPTIX). jobs/forest_1.sh renders to renders/f1/: a bough at 1.5 m and at 40 cm distance on a plain mid-grey background in soft morning sun from behind and above, all three boughs side by side, 1280x720, 192 samples, and prints triangle counts and seconds per frame.
+- Pass check: at 40 cm every needle is separate and it could be a photograph; at 1.5 m the outline is feathery, not a card or a comb.
+
+Compile, run path.py, read your code once as a critic, and report briefly.

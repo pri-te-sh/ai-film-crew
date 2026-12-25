@@ -1,0 +1,23 @@
+Read BRIEF.md fully. You are the leaf and cell worker: you own src/micro_*.py, jobs/micro_*.sh and NOTES-micro.md. A second worker builds the camera path and the forest at the same time (src/path.py, src/render.py, src/forest_*.py): never touch those files. Later jobs join the two parts.
+
+You build beats 5 and 6. First job, each part rendered alone, no camera move yet. Work in micrometre units, origin at the centre of the hero cell.
+
+A. src/micro_cells.py, pure Python with numpy/scipy, no bpy. One seeded cell map for ONE moss leaf of the Plagiomnium kind: pointed oval, about 4 mm x 2 mm, a midrib, one layer of six-sided cells about 50 um across, slightly irregular (relaxed Voronoi points, not a perfect honeycomb), longer beside the midrib, narrow and long in a border 2 to 3 cells wide. One hero cell near the middle of one side is the origin. For any cell: wall outline, centre, and seeded chloroplast positions, sizes and tilts. Leaf view and cell view both read this map, so walls and chloroplasts are the same objects in both. python src/micro_cells.py prints cell count, mean width, smallest wall gap and chloroplasts per cell, and checks them.
+
+B. The leaf, seen at 1.5 mm and at 400 um. Each cell is a thin, slightly domed clear pillow between brighter, slightly raised walls about 2 um thick. The green comes from chloroplasts INSIDE the cells, 70 to 110 a cell, 5 to 6 um wide, 2 to 2.5 um thick, crowded along the walls and on the upper and lower faces, with some clear gaps; never from a green texture. The leaf curves gently, focus is shallow, and a dew drop about 400 um wide sits near one corner (water, IOR 1.333, flattened where it touches, clean bright rim, a small sharp highlight). It should look like a photograph through a superb macro lens or microscope: living tissue with morning light shining through it.
+
+C. The hero cell, seen at 120 um, 40 um and 20 um from its centre. At 20 um the camera is inside the cell.
+- Chloroplasts are the stars: plump smooth lenses, rich fresh green, lit through, lighter in the middle, darker rim, 20 to 40 soft darker grana grains about 0.4 um inside, no two alike in tilt. At 40 um at least 14 in frame and 6 sharp; at 20 um at least 5 large and sharp around the nucleus.
+- Nucleus: a soft translucent ball, not a disc, pale grey-green, fine cloudy grain, thin rim, one darker round nucleolus deep inside, light on the upper left, shade lower right, off centre in the frame.
+- About four thin clear strands (0.3 to 1 um) from nucleus to edge, some branching, noticed only by their bright edges. A few tiny smooth specks.
+- Walls: clear, slightly green glass-like cellulose, a fine bright line at each edge and a thin darker line where two cells meet. Never grey, never metal or rubber.
+- Neighbour cells visible beyond the walls, each with its own chloroplasts, going soft with distance.
+- Background: pale warm yellow-lime, about 78% upper left falling to 45% lower right, never white, black or grey. Contrast between chloroplasts in focus (26 to 38% luminance) and background at least 25 points. No haze in front of anything.
+
+Speed matters: 1080p frames of the cell must later take well under a minute. Avoid volumes and stacks of refracting layers; use shading tricks on single surfaces where refraction is not needed, and keep bounces to what is visible.
+
+Motion hook for later: a function of time, seeded, that streams the chloroplasts slowly along the walls (1 to 3 um per second) with a little tumbling, without collisions or jumps.
+
+src/micro_render.py is your own renderer (--view leaf|cell, --dist list in um, --out, --res, --samples, --device default OPTIX). jobs/micro_1.sh renders leaf 1500 and 400, cell 120, 40 and 20, 1280x720, 256 samples, to renders/m1/, and prints build time, object counts and seconds per frame. Also write src/measure.py (pillow/numpy): for each PNG the 5th, 50th and 95th percentile of display luminance in percent and mean R, G, B in percent, beside the targets of the brief.
+
+Compile, run your checks, read your code once as a critic, and report briefly.

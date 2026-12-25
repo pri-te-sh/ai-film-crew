@@ -1,0 +1,11 @@
+Pass 4 is the best yet: leaf and cell now look like one thing, the honeycomb, the glow and the nucleus are right. The picture files are not on this Mac yet (a download is stuck), so work from my words. The look is approved except for these small points:
+
+1. CRASH: the movement job stopped at the first blended frame: "could not run measure.py tool ... --blend", because the renderer starts another Python (on the render machine Blender's own Python has no PIL). Do the blending inside the renderer with numpy and bpy images only, no other process, no PIL. The seven or so blended frames then need: leaf picture, cell picture, weight, result; delete the temporary pictures after.
+2. The dark dots on the chloroplasts (cell_20um, cell_40um) are small, black and evenly spaced like a ladybird. Make them grana: 0.4 to 0.6 um, soft edges, only 12% darker than the body, 40 to 60 per chloroplast, irregular spacing.
+3. The nucleus is a flat pale disc at 20 um: give it a rounded shading (light side toward the glow, darker opposite limb by 20%), a fine chromatin texture, and the nucleolus a softer edge.
+4. Walls at 40 um show 4 parallel hard lines like a rail. Two soft lines at most, with a gentle glow between them.
+5. In the lower right of each cell picture the floor goes brownish. Keep it a deep green.
+6. Dew drop on the leaf at 1500 um: remove it, the moss thread has the drops.
+7. FINAL FORM: micro_render.py must render any frame range of 829 to 1104 at 1920x1080 with SHARD=i/n, resumable, skipping finished frames, writing to a temporary name first. All motion depends on the frame number only.
+
+jobs/micro_5.sh to renders/m5/ and frames/micro_test5/: stills 400, 250, 120, 40, 20 um at 1280x720, then every 3rd frame 829 to 1104 at 960x540, 96 samples. Light local checks only, this Mac is a laptop someone works on. Compile, pyflakes, report in a few lines.

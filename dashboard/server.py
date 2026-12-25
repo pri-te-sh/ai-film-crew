@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A local home for Antigravity threads: see every worker and subagent, and talk to them.
+"""A local home for worker threads (Antigravity and DeepSeek Harness): see every worker and subagent, and talk to them.
 
 Localhost only, standard library only. See README.md.
 """
@@ -19,6 +19,7 @@ from common import HOME, clean, mtime
 from records import (IMAGES, UUID, VIDEOS, Processes, Transcript, conversations, coordinator_files, expected_frames,
                      media, recorded_result)
 from sessions import MODES, Hub, Problem
+import harness
 
 PORT = int(os.environ.get("WORKER_DASHBOARD_PORT", "4777"))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,6 +63,7 @@ class Watcher:
         now = time.time()
         live = self.cached("live", 1.5, self.processes.scan)
         rows = dict(conversations())
+        rows.update(self.cached("harness", 1.5, harness.rows))
         for conv, session in list(self.hub.sessions.items()):
             if conv not in rows:        # just started, not in Antigravity's own list yet
                 rows[conv] = {"id": conv, "title": "", "at": session.started, "parent": None, "agent": "", "steps": 0,
@@ -91,7 +93,10 @@ class Watcher:
 
     def transcript(self, row):
         if row["id"] not in self.transcripts:
-            self.transcripts[row["id"]] = Transcript(row["id"], row["source"])
+            self.transcripts[row["id"]] = (harness.HarnessTranscript(row["id"], row["files"]) if row["source"] == "harness"
+                                           else Transcript(row["id"], row["source"]))
+        if row["source"] == "harness":
+            self.transcripts[row["id"]].files = row["files"]
         return self.transcripts[row["id"]]
 
     def judge(self, row, rows, live, now):
@@ -112,6 +117,8 @@ class Watcher:
             # A subagent that has reported back is done, even if its lead was cut off before noting that.
             reported = data["final"] and not running and now - mtime(tr.path) > 20
             working = row["db_running"] and not reported and top.get("state") in ("working", "stalled", "needs_you")
+        elif row["source"] == "harness":
+            working = row["db_running"]
         elif row["source"] == "app":
             working = row["db_running"] and live["app"]
         else:
@@ -177,7 +184,7 @@ class Watcher:
         data, tr, root = row["data"], self.transcripts[conv], row["root"]
         session, wait = self.hub.get(conv), self.hub.waiting.get(conv)
         working = row["state"] in ("working", "stalled", "needs_you")
-        coordinator = self.cached(("coordinator", root), 4, lambda: coordinator_files(root)) if row["source"] == "cli" else None
+        coordinator = self.cached(("coordinator", root), 4, lambda: coordinator_files(root)) if row["source"] != "app" else None
         items = []
         for item in data["items"][-limit:]:
             item = dict(item)
@@ -196,12 +203,14 @@ class Watcher:
                    tokens=data["tokens"], folder=clean(root), last=row["last"], turn_started=data["turn_started"],
                    parent_title=rows[row["parent"]]["title"] if row["parent"] in rows else None, now=None, asks=[],
                    queued=[], problem=None, files=sorted(data["files"].values(), key=lambda f: -f["at"])[:200],
-                   can_reply=row["source"] == "cli" and not row["parent"] and os.path.isdir(root), mode=self.hub.store.get(conv).get("mode"),
+                   can_reply=row["source"] != "app" and not row["parent"] and os.path.isdir(root), mode=self.hub.store.get(conv).get("mode"),
                    theirs=bool(working and not session), notes=(coordinator or {}).get("notes", []),
                    note=clean((coordinator or {}).get("note") or "", root, 1500), driving=bool(session and session.turn))
         if session:
             out["asks"] = [{k: v for k, v in a.items() if k != "wire"} for a in session.asks]
             out["queued"] = list(session.queue)
+        if row["source"] == "harness":
+            out["queued"] = harness.waiting(row)
         if wait:
             out["queued"], out["problem"] = list(wait["texts"]), wait["error"]
         if working:
@@ -278,16 +287,21 @@ class Watcher:
             self.hub.store.update(conv, hidden=time.time() if body.get("hide") else 0)
         elif action == "send":
             text = str(body.get("text") or "").strip()
-            if row["source"] != "cli" or row["parent"]:
+            if row["source"] == "app" or row["parent"]:
                 raise Problem("This thread can only be read here.")
             if not text:
                 raise Problem("Write a message first.")
+            if row["source"] == "harness":
+                self.hub.store.sent(conv, text)
+                harness.send(row, text)
+                self.cache.clear()
+                return {}
             settings = os.path.join(row["root"], "coordinator", "agy-settings.json")
             saved = self.hub.store.get(conv)
             self.hub.send(conv, text, row["root"], row["model"], saved.get("mode") or "accept-edits",
                           settings if os.path.isfile(settings) else None)
         elif action == "unqueue":
-            self.hub.drop(conv, int(body.get("index", -1)))
+            harness.unqueue(row) if row["source"] == "harness" else self.hub.drop(conv, int(body.get("index", -1)))
         else:
             session = self.hub.get(conv)
             if not session:

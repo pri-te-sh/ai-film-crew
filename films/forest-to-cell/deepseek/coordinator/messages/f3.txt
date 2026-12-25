@@ -1,0 +1,17 @@
+Excellent: open renders/f2/*.png. The full bough is approved, it looks like real fir. The path is approved too and is now FROZEN: do not change src/path.py again without being told (measure and light values may live elsewhere).
+
+Next: TREES. New file src/forest_trees.py (plain numpy skeleton, then instances or joined meshes), and the light bough fixed.
+
+1. Light bough: it looks like a broadleaf hedge, with large flat leaf shapes and a brighter, bluer green than the full one. Build it from narrow strips laid ALONG each small twig (one or two crossed ribbons per small twig, 4 to 7 mm wide per strip, with a ragged, toothed outline made of points, not rounded leaves), so it keeps the feathered fan of the full bough. Same average colour and brightness as the full bough within 5% (compute the mean albedo over the projected area in numpy and print both). Up to 16,000 triangles.
+
+2. Three classes of tree, at least 4 different individuals per class, mixed species look: narrow spire fir, broader spruce with drooping boughs, a few older ones with irregular crowns.
+ a) NEAR (camera closer than 25 m): 24 to 38 m tall, full boughs. Trunk 35 to 75 cm thick at chest height, tapering, slightly bent, flared root base, bark with deep vertical plates and furrows as real relief (at least 1.5 cm deep), dead branch stubs and thin bare dead branches on the lower third, live crown from about 35% of the height up. Whorls every 30 to 60 cm with irregular spacing, 4 to 7 boughs each, length from 3 m low to 30 cm at the top, scale and bend varied, lower ones drooping, upper ones rising. Boughs right up to the tip: slim leader, no bare pole, no beads.
+ b) MID (25 to 150 m): same skeletons with light boughs.
+ c) FAR (beyond 150 m): one joined mesh of at most 5,000 triangles: many narrow ragged sprays in overlapping whorls plus a dark inner cone so no sky shows through the crown. Pointed top, layered tiers, uneven outline, wide at the bottom: width at 90/70/50/25% of the height = 8/35/65/100% of the maximum, maximum width 18 to 26% of the height. Never a smooth cone, a hedge or a pagoda with even steps.
+ Memory: boughs are instanced on collection instances or geometry-node points, so one near tree costs almost no extra memory.
+
+3. Checks in numpy, printed: silhouette from the side and from 45 degrees above, share of the crown outline covered by foliage (at least 80% for all classes, seen from the side), trunk hidden over the top 60%, outline width at the four heights, and the difference in mean colour between classes (under 6%).
+
+Test pictures, jobs/forest_3.sh to renders/f3/, 1280x720, 192 samples, sky light plus a warm low sun from behind left, plain ground:
+ near_whole.png (one near tree, whole, from 40 m), near_crown.png (looking down at the top 8 m of three near trees from 12 m above them, 60 degrees down, as in our dive), near_trunk.png (trunk base and roots from 4 m), mid_vs_near.png (same tree in both classes side by side, 30 m), far_vs_mid.png (same tree in both classes side by side, 150 m, long lens so they fill the frame), far_group.png (60 far trees as a small wood seen from 200 m away and 100 m up, backlit).
+Print triangles per class, instances and build time. Work in small steps, compile, read your code once as a critic, and report in a few lines.
