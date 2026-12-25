@@ -23,7 +23,7 @@ We already know that a coordinator and its workers can work together. The questi
 
 **This is an experiment, done just for fun by an enthusiast.** It isn't a product or a research paper, only a curious person seeing what happens.
 
-Here is the setup. As the director, **Claude Opus** leaves the scene code to the worker. It turns the idea into precise jobs, looks at every picture that comes back and sends notes. The **workers** write the code. Gemini Neon works through **Google Antigravity**. DeepSeek V4.1 Flash works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
+Here is the setup. As the director, **Claude Opus** leaves the scene code to the worker. It turns the idea into precise jobs, looks at every picture that comes back and sends notes. It also did some [finishing work](#what-it-was-like), such as tuning the light and joining the frames. The **workers** write the code. Gemini Neon works through **Google Antigravity**. DeepSeek V4.1 Flash works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
@@ -193,7 +193,7 @@ DeepSeek wrote all the scene code. Claude made small fixes in the job scripts, s
 
 ## Our conclusion
 
-**A frontier model can be worth as much directing as it is building. With Claude Opus only directing, Gemini Neon made the film we like best, ahead of the one Claude Opus built itself.**
+**A frontier model can be worth as much directing as it is building. With Claude Opus directing, Gemini Neon made the film we like best, ahead of the one Claude Opus built itself.**
 
 Gemini Neon hadn't managed that when we simply asked.
 
