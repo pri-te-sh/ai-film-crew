@@ -6,7 +6,7 @@ Numbers per turn: [`stats.csv`](stats.csv). Pictures: [`stills/`](stills/), shru
 
 - Model: DeepSeek 4.1 Flash (`deepseek-v4.1-flash:1214-cloud`) through Ollama cloud, 1M context, thinking on high.
 - Driven with the DeepSeek Harness command line, web tools off. Two long-lived threads: camera and forest, leaf and cell. Same threads every round, so the cache is reused.
-- Roles: DeepSeek writes all scene code. Claude writes the brief, runs the renders, looks at the pictures and sends notes. Pritesh judges.
+- Roles: DeepSeek writes all scene code. Claude writes the brief, runs the renders, looks at the pictures and sends notes. The project's owner judges.
 - Rendering: Blender 5.2.3, Cycles, one Colab G4 (RTX PRO 6000).
 - DeepSeek may not open the other two films' folders. Checked from the tool calls of all 47 turns: it never did.
 
@@ -284,7 +284,7 @@ The brief already held what the first two films taught us: the pacing measured f
 
 - Failed: the exposure keys sat on a limit of 0.75 stops, so frames 158 to 195 and 222 to 240 did not change between rounds. The loop only printed warnings and went on.
 - Worked: the separate brightness for the mist brings the join down towards the forest scene.
-- Lesson for the coordinator: the limit was visible in the code before the run, and the rounds were only looked at when Pritesh asked.
+- Lesson for the coordinator: the limit was visible in the code before the run, and the rounds were only looked at when the owner asked.
 
 ### Forest 19: brightness curve again (77 seconds of writing, about 19 minutes of G4 shared with the film render)
 

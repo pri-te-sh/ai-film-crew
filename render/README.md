@@ -42,6 +42,6 @@ Seconds per frame for one 1280x720 test frame of 60 glossy and glass spheres, no
 | Apple M6, Metal | 4.80 | 42.17 | n/a |
 
 - The first render of a session is slower, because the GPU kernels have to load.
-- Colab can hand you a different GPU from the one you picked. We were once given an A100, and Blender did not finish a frame on it in three minutes. We don't know why. Check the GPU name before starting a job.
+- Colab can hand you a different GPU from the one you picked. I was once given an A100, and Blender did not finish a frame on it in three minutes. I don't know why. Check the GPU name before starting a job.
 - Download the zip before deleting the runtime, and compare the checksum that `run_job.sh` prints.
 - Delete the runtime when you are done. An idle one still uses credits.

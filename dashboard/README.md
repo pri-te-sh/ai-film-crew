@@ -2,7 +2,7 @@
 
 A local page for every Antigravity and DeepSeek Harness worker on this Mac: what each one and its subagents are doing, and a place to talk to them. Works for any project.
 
-> Written for macOS and for the Antigravity and DeepSeek Harness versions we had in December 2026. It reads files that Antigravity saves for its own use, and those are not a public interface, so an update could break it. Unofficial; not made or endorsed by Google or DeepSeek.
+> Written for macOS and for the Antigravity and DeepSeek Harness versions I had in December 2026. It reads files that Antigravity saves for its own use, and those are not a public interface, so an update could break it. Unofficial; not made or endorsed by Google or DeepSeek.
 
 **Open it:** http://localhost:4777, or double-click `Open Dashboard.command`, which also starts it if needed.
 

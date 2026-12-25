@@ -1,12 +1,12 @@
 # From a forest to a living cell: the code
 
-Inspired by [Claude's own forest-to-atoms zoom](https://x.com/claudeai/status/2135097194029949001), which Claude Opus 5.6 built with code and Anthropic posted on 21 December 2026. The idea is theirs. The code here is our crew's own, and none of the original footage is used.
+Inspired by [Claude's own forest-to-atoms zoom](https://x.com/claudeai/status/2135097194029949001), which Claude Opus 5.6 built with code and Anthropic posted on 21 December 2026. The idea is theirs. The code here was written for this project, and none of the original footage is used.
 
 The final code of all three versions of the film, for Blender 5.2.3. There are no models, textures or photos to download, because the code builds everything. The finished films are on the [release page](https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell).
 
 The code is shown as the workers left it. It was written for these films, on a Colab G4, and it isn't a tidy library. No version has been rendered again from this folder.
 
-You need an NVIDIA GPU with ray-tracing cores and plenty of memory. In our runs, one Version B worker used 11 to 16 GB of GPU memory and 13 to 15 GB of system memory.
+You need an NVIDIA GPU with ray-tracing cores and plenty of memory. In my runs, one Version B worker used 11 to 16 GB of GPU memory and 13 to 15 GB of system memory.
 
 ## Version A, `gemini/`
 
