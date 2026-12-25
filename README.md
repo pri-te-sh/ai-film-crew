@@ -21,7 +21,7 @@ We already know that a coordinator and its workers can work together. The questi
 - **Claude Opus directs, Gemini Neon builds.**
 - **Claude Opus directs, DeepSeek V4.1 Flash builds.** This is a smaller and much cheaper model.
 
-**This is an experiment, done just for fun by an enthusiast.** It isn't a product or a research paper, only a curious person seeing what happens.
+**This is an experiment by Pritesh Bhavsar, an enthusiast, done just for fun.** It isn't a product or a research paper, only curiosity about what happens.
 
 Here is the setup. As the director, **Claude Opus** leaves the scene code to the worker. It turns the idea into precise jobs, looks at every picture that comes back and sends notes. It also did some [finishing work](#what-it-was-like), such as tuning the light and joining the frames. The **workers** write the code. Gemini Neon works through **Google Antigravity**. DeepSeek V4.1 Flash works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
 
@@ -29,7 +29,7 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 
 **The original idea is Claude's.** Our film follows [a zoom from a redwood forest down to the atoms](https://x.com/claudeai/status/2135097194029949001) that Claude Opus built with code and Anthropic posted on 21 December 2026. All credit for the concept goes to them.
 
-> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So with Claude directing, one film came out ahead of the one Claude built itself, and one came out behind. More in [our conclusion](#our-conclusion).
+> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Pritesh's favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So with Claude directing, one film came out ahead of the one Claude built itself, and one came out behind. More in [our conclusion](#our-conclusion).
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/three-films.webp" alt="All three films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
@@ -45,7 +45,7 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 
 ```mermaid
 flowchart TB
-    P["<b>A person</b><br/>has the idea, approves renders, judges the film"]
+    P["<b>Pritesh</b><br/>sets the goal, approves renders, judges the film"]
     C["<b>Claude Opus, coordinator</b><br/>writes the jobs, reviews every picture"]
     W1["<b>Claude Opus, on its own</b><br/>builds the film to compare against"]
     W2["<b>Antigravity, worker</b><br/>writes Blender code<br/>Gemini Neon now, other models as needed"]
@@ -72,7 +72,7 @@ Three habits hold it together:
 
 - **Workers don't mark their own homework.** The coordinator opens the full-size stills and compares them with the brief before the next job goes out.
 - **Workers write, Colab renders.** A worker finishes a job by leaving a script. The script runs on the GPU, and the pictures and logs come back.
-- **The person can step in at any time.** The dashboard shows what each Antigravity and DeepSeek worker is doing, and a message typed there reaches the worker directly.
+- **Pritesh can step in at any time.** The dashboard shows what each Antigravity and DeepSeek worker is doing, and a message typed there reaches the worker directly.
 
 ## Experiment 1: from a forest to a living cell
 
@@ -90,7 +90,7 @@ Version B is the one to compare against: Claude Opus building the film itself. A
 | **Rendering** | Colab G4, shared with B | The same Colab G4 | A Colab G4, shared with other work |
 | **The code** | [`gemini/`](films/forest-to-cell/gemini/) | [`claude/`](films/forest-to-cell/claude/) | [`deepseek/`](films/forest-to-cell/deepseek/) |
 
-**This is not a clean benchmark.** Versions A and C get a coordinator's notes and Version B doesn't. The brief changed along the way, the films shared a GPU, and one person judges the outcome. **Version C also had a head start:** [its brief](films/forest-to-cell/deepseek/BRIEF.md) already held the pacing, the light targets and the lessons that the first two films had to find for themselves. Read it as one try at the question, not a ranking of models.
+**This is not a clean benchmark.** Versions A and C get a coordinator's notes and Version B doesn't. The brief changed along the way, the films shared a GPU, and only Pritesh judged the outcome. **Version C also had a head start:** [its brief](films/forest-to-cell/deepseek/BRIEF.md) already held the pacing, the light targets and the lessons that the first two films had to find for themselves. Read it as one try at the question, not a ranking of models.
 
 ## What we have learned so far
 
@@ -153,7 +153,7 @@ https://github.com/user-attachments/assets/a9a65887-b6c1-47ab-9cd8-9a16b9248642
 | **Start to finished film** | About 10 h 40 min, of which Gemini was working for about 3 h 45 min | Just under 10 h, about 7 of them the final render | About 7 h 40 min, of which DeepSeek was working for about 5 h 25 min, partly side by side. Includes a 30 min wait at a usage limit |
 | **Final render, logged worker time** | About 46 hours | About 22 hours, repeats included | About 3 hours on the clock. We have no worker total |
 | **Scene code** | About 750 KB of Python, checking scripts included | About 90 KB of Python | About 1.15 MB of Python, checking scripts included |
-| **The person's verdict** | The favourite: punchier colours, and a cell that doesn't look mechanical | The better forest: very consistent lighting and objects | The weakest of the three, and still a really good job for a smaller, cheaper model. Its trees in the dive look a little better than Version A's |
+| **Pritesh's verdict** | The favourite: punchier colours, and a cell that doesn't look mechanical | The better forest: very consistent lighting and objects | The weakest of the three, and still a really good job for a smaller, cheaper model. Its trees in the dive look a little better than Version A's |
 
 Up to six workers rendered at once on one card, so worker hours are much longer than hours on the clock. The films also slowed each other down, which makes the render times a rough guide only. Together A and B used about 103 Colab units. We didn't measure the split, and we have no figure for C.
 
@@ -164,13 +164,13 @@ Up to six workers rendered at once on one card, so worker hours are much longer 
 
 ### The verdict
 
-The person behind the project prefers **Version A, Gemini Neon directed by Claude**. The colours are punchier all the way through, and the cell structure doesn't look very mechanical.
+Pritesh prefers **Version A, Gemini Neon directed by Claude**. The colours are punchier all the way through, and the cell structure doesn't look very mechanical.
 
 Version B, Claude's own, did the forest really well. Its lighting and its objects stay consistent, especially among the trees.
 
 Version C, by DeepSeek V4.1 Flash, is the weakest of the three. It lacks definition and looks a little artificial, though not too much, and the other two are clearly more refined. It does have a win: in the dive into the forest, its trees look a little better than Version A's.
 
-It is still an impressive result. In the person's words, Claude and Gemini are "huge models", while DeepSeek V4.1 Flash is a relatively smaller one and a lot cheaper. For the tokens spent, Claude got a really good film out of it, and the person thinks more passes could make it better still.
+It is still an impressive result. In Pritesh's words, Claude and Gemini are "huge models", while DeepSeek V4.1 Flash is a relatively smaller one and a lot cheaper. For the tokens spent, Claude got a really good film out of it, and Pritesh thinks more passes could make it better still.
 
 ### What still looks off
 
@@ -178,7 +178,7 @@ These are Claude's notes, not part of the verdict. In Version A, the treetops in
 
 ## What it was like
 
-**Claude on its own.** Claude wrote the code, looked at its own test pictures and decided what to fix. It built the whole journey as one connected world early on, then spent four rounds of stills on things like shiny ferns, dark moss and cell walls that looked like plastic. It needed little steering. The person's requests were mostly about where to render, matching the film that inspired it, and skipping the preview to go straight to the final film. The late surprises were small faults between frames, which only showed up once the full render was running.
+**Claude on its own.** Claude wrote the code, looked at its own test pictures and decided what to fix. It built the whole journey as one connected world early on, then spent four rounds of stills on things like shiny ferns, dark moss and cell walls that looked like plastic. It needed little steering. Pritesh's requests were mostly about where to render, matching the film that inspired it, and skipping the preview to go straight to the final film. The late surprises were small faults between frames, which only showed up once the full render was running.
 
 **Gemini Neon, through Antigravity.** Gemini Neon wrote the scene code, and Claude looked at the renders and wrote the next job. The first big request gave us folded-paper trees and a nearly black forest floor. Smaller jobs changed that: one branch, then the light, then the ground, then the moss, the leaf and the cell. Each came with real measurements and a check to pass. It took 22 jobs, and Claude also tuned the final light, calmed some shimmer and joined the frames. The forest, the moss and the cell are still built by Gemini Neon's own code.
 
@@ -193,7 +193,7 @@ DeepSeek wrote all the scene code. Claude made small fixes in the job scripts, s
 
 ## Our conclusion
 
-**A frontier model can be worth as much directing as it is building. With Claude Opus directing, Gemini Neon made the film we like best, ahead of the one Claude Opus built itself.**
+**A frontier model can be worth as much directing as it is building. With Claude Opus directing, Gemini Neon made the film Pritesh likes best, ahead of the one Claude Opus built itself.**
 
 Gemini Neon hadn't managed that when we simply asked.
 
@@ -203,7 +203,7 @@ So before deciding that a model can't do something, it may be worth trying a bet
 
 Direction didn't close the whole gap for the smallest model. DeepSeek V4.1 Flash is smaller and much cheaper, and its film is the weakest of the three, clearly less refined than the one Claude built itself. With Claude directing, it still got all the way from the valley to the inside of a cell, and for a model that size we find the result amazing. We think more passes would improve it further, but we haven't tried.
 
-This is one film idea, one team and one person's taste, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, and we never tried DeepSeek without a coordinator, so we can't say how far either would have got on its own.
+This is one film idea, one team and Pritesh's taste alone, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, and we never tried DeepSeek without a coordinator, so we can't say how far either would have got on its own.
 
 ## What's in this repository
 
