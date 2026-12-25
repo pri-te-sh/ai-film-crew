@@ -300,7 +300,7 @@ The brief already held what the first two films taught us: the pacing measured f
 
 ## Result
 
-- 46.0 seconds, 1,104 frames, 24 frames a second, 1920x1080. Whole film: [`film-whole.jpg`](stills/film-whole.jpg). No verdict yet.
+- 46.0 seconds, 1,104 frames, 24 frames a second, 1920x1080. Whole film: [`film-whole.jpg`](stills/film-whole.jpg). The verdict came later: [the weakest of the three, and still a really good job](../../../../README.md#the-verdict).
 - From the first prompt at 12:11 PM to delivery at 7:47 PM: 7 hours 36 minutes, with a 30 minute stop at the session limit of the Ollama plan, and with the G4 shared with another job for part of the afternoon.
 - DeepSeek: 326 worker minutes over three threads (some ran side by side), 11.4 million fresh input tokens, 683.7 million read from the cache (98.4%), 3.7 million written.
 - Film render on the G4: 2 hours 48 minutes, plus 10 minutes to redo 44 frames. Test renders ran beside it, so these times are for a shared GPU. Test time is given per round above, not as a total.

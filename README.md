@@ -21,7 +21,7 @@ Here is the setup. **Claude Opus is the coordinator.** It turns an idea into pre
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Of the first two, our favourite is [Version A](#the-verdict). Version C, by DeepSeek, is new and has no verdict yet. So far [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
+> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, came third, and still did better than we expected from a smaller, cheaper model. So far [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/three-films.webp" alt="All three films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
@@ -145,7 +145,7 @@ https://github.com/user-attachments/assets/a9a65887-b6c1-47ab-9cd8-9a16b9248642
 | **Start to finished film** | About 10 h 40 min, of which Gemini was working for about 3 h 45 min | Just under 10 h, about 7 of them the final render | About 7 h 40 min, of which DeepSeek was working for about 5 h 25 min, partly side by side. Includes a 30 min wait at a usage limit |
 | **Final render, logged worker time** | About 46 hours | About 22 hours, repeats included | About 3 hours on the clock. We have no worker total |
 | **Scene code** | About 750 KB of Python, checking scripts included | About 90 KB of Python | About 1.15 MB of Python, checking scripts included |
-| **The person's verdict** | The favourite: punchier colours, and a cell that doesn't look mechanical | The better forest: very consistent lighting and objects | Not in yet |
+| **The person's verdict** | The favourite: punchier colours, and a cell that doesn't look mechanical | The better forest: very consistent lighting and objects | The weakest of the three, and still a really good job for a smaller, cheaper model. Its trees in the dive look a little better than Version A's |
 
 Up to six workers rendered at once on one card, so worker hours are much longer than hours on the clock. The films also slowed each other down, which makes the render times a rough guide only. Together A and B used about 103 Colab units. We didn't measure the split, and we have no figure for C.
 
@@ -156,11 +156,13 @@ Up to six workers rendered at once on one card, so worker hours are much longer 
 
 ### The verdict
 
-Between the first two films, the person behind the project prefers **Version A, Gemini Neon directed by Claude**. The colours are punchier all the way through, and the cell structure doesn't look very mechanical.
+The person behind the project prefers **Version A, Gemini Neon directed by Claude**. The colours are punchier all the way through, and the cell structure doesn't look very mechanical.
 
 Version B, Claude's own, did the forest really well. Its lighting and its objects stay consistent, especially among the trees.
 
-Version C hasn't been judged yet.
+Version C, by DeepSeek V4.1 Flash, is the weakest of the three. It lacks definition and looks a little artificial, though not too much, and the other two are clearly more refined. It does have a win: in the dive into the forest, its trees look a little better than Version A's.
+
+It is still an impressive result. In the person's words, Claude and Gemini are "huge models", while DeepSeek V4.1 Flash is a relatively smaller one and a lot cheaper. For the tokens spent, Claude got a really good film out of it, and the person thinks more passes could make it better still.
 
 ### What still looks off
 
@@ -189,7 +191,9 @@ That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the fin
 
 So before deciding that a model can't do something, it may be worth trying a better director.
 
-We reached this after the first two films. This is one film and one team, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, so we can't say how far it would have got without a coordinator.
+The third film points the same way. DeepSeek V4.1 Flash is a smaller, cheaper model, and its film is the weakest of the three. With Claude directing, it still got all the way from the valley to the inside of a cell, and the result is much better than we expected. We think more passes would improve it further, but we haven't tried.
+
+This is one film idea and one team, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, and we never tried DeepSeek without a coordinator, so we can't say how far either would have got on its own.
 
 ## What's in this repository
 
