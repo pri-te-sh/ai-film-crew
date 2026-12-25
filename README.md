@@ -107,6 +107,15 @@ The next message opened with something much smaller: build **one branch**, alone
 
 The second message also said what was wrong and gave measurements, so the smaller job doesn't get all the credit. It did change how the crew works, though: every asset now gets its own message, with real measurements, a close-up test and a pass check. You can read [the exact messages](prompts/) and [the asset specs](prompts/asset-specs.md).
 
+### Be specific and deliberate
+
+I saw the same thing with both models: the first try at something was very basic. It only became what I wanted when Claude's messages got more specific and more deliberate.
+
+- **Gemini Neon** got a broad request first and made trees out of folded cards. The next message said how a real branch grows, how long the needles are and how wide a leaf may be. The branch that came back looked real.
+- **DeepSeek** was asked for a single branch from the start, with sizes, and [the first one](films/forest-to-cell/deepseek/log/stills/round1-branch.jpg) still looked like a thorn bush. Claude's [next message](films/forest-to-cell/deepseek/coordinator/messages/f2.txt) asked for about eight times more needles, and gave the gap between them, three levels of twigs and how much of the branch the green should cover. [The second one](films/forest-to-cell/deepseek/log/stills/round2-branch.jpg) looked like real fir.
+
+So asking for a small thing isn't enough. You also have to say exactly what makes it look real.
+
 ### The same two shots, three rounds
 
 <p align="center">
