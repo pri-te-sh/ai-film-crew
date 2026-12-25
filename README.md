@@ -21,7 +21,7 @@ Here is the setup. **Claude Opus is the coordinator.** It turns an idea into pre
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, came third, and still did better than we expected from a smaller, cheaper model. So far [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
+> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So far [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/three-films.webp" alt="All three films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
@@ -191,7 +191,7 @@ That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the fin
 
 So before deciding that a model can't do something, it may be worth trying a better director.
 
-The third film points the same way. DeepSeek V4.1 Flash is a smaller, cheaper model, and its film is the weakest of the three. With Claude directing, it still got all the way from the valley to the inside of a cell, and the result is much better than we expected. We think more passes would improve it further, but we haven't tried.
+The third film points the same way. DeepSeek V4.1 Flash is a smaller, cheaper model, and its film is the weakest of the three. With Claude directing, it still got all the way from the valley to the inside of a cell, and for a model that size we find the result amazing. We think more passes would improve it further, but we haven't tried.
 
 This is one film idea and one team, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, and we never tried DeepSeek without a coordinator, so we can't say how far either would have got on its own.
 
