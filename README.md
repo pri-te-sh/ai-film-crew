@@ -29,7 +29,7 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 
 **The original idea is Claude's.** My film follows [a zoom from a redwood forest down to the atoms](https://x.com/claudeai/status/2135097194029949001) that Claude Opus 5.6 built with code and Anthropic posted on 21 December 2026. All credit for the concept goes to them.
 
-> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. My favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So with Claude directing, one film came out ahead of the one Claude built itself, and one came out behind. More in [my conclusion](#my-conclusion).
+> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. My favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So with Claude directing, one film came out ahead of the one Claude built itself, and one came out behind. Without a coordinator, both models had only given me hideous results. More in [my conclusion](#my-conclusion).
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/three-films.webp" alt="All three films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
@@ -195,15 +195,17 @@ DeepSeek wrote all the scene code. Claude made small fixes in the job scripts, s
 
 **A frontier model can be worth as much directing as it is building. With Claude Opus 5.6 directing, Gemini Neon made the film I like best, ahead of the one Claude Opus 5.6 built itself.**
 
-Gemini Neon hadn't managed that when I simply asked.
+The game changer is Claude Opus 5.6. It is really amazing at 3D work, and not only when it builds things itself. It also gets amazing results out of weaker models.
 
-That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the finished film shows it. What it needed was a bit more guidance: someone to break the work into small pieces, look hard at every picture, and say exactly what to fix next. Claude Opus 5.6 did that job, and the result went from paper trees to a finished 46-second film in under eleven hours.
+I have let Gemini Neon and DeepSeek work alone in the past, without a coordinator. The results were hideous, and nothing like the films here.
+
+That doesn't mean Gemini Neon isn't capable. It is a capable model, and the finished film shows it. What it needed was a bit more guidance: someone to break the work into small pieces, look hard at every picture, and say exactly what to fix next. Claude Opus 5.6 did that job, and the result went from paper trees to a finished 46-second film in under eleven hours.
 
 So before deciding that a model can't do something, it may be worth trying a better director.
 
 Direction didn't close the whole gap for the smallest model. DeepSeek V4.1 Flash is smaller and much cheaper, and its film is the weakest of the three, clearly less refined than the one Claude built itself. With Claude directing, it still got all the way from the valley to the inside of a cell, and for a model that size I find the result amazing. I think more passes would improve it further, but I haven't tried.
 
-This is one film idea, one team and only my taste, so treat it as my experience and not as proof. I didn't let Gemini Neon carry on alone to a finished film, and I never tried DeepSeek without a coordinator, so I can't say how far either would have got on its own.
+This is one film idea, one team and only my taste, so treat it as my experience and not as proof. My earlier tries without a coordinator aren't in this repository, so you can't compare them side by side here.
 
 ## What's in this repository
 
