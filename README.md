@@ -116,6 +116,11 @@ I saw the same thing with both models: the first try at something was very basic
 
 So asking for a small thing isn't enough. You also have to say exactly what makes it look real.
 
+<p align="center">
+  <img src="assets/first-tries.jpg" alt="Four pairs of pictures, first try on the left and finished film on the right. Gemini Neon: a thin orange-brown forest with white trees becomes a dense green one, and a nearly black forest floor with a smooth log becomes a sunlit one with ferns. DeepSeek: a dark pit of moss becomes bright, leafy moss, and a leaf that looks like gravel becomes clear cells with walls." width="100%">
+</p>
+<p align="center"><sub>Left: the first pictures each model made of that part. Right: the finished film from the same distance. Even the first tries had Claude's brief to work from, and Claude also did some finishing work on the light in the final films.</sub></p>
+
 ### The same two shots, three rounds
 
 <p align="center">
@@ -214,7 +219,7 @@ So before deciding that a model can't do something, it may be worth trying a bet
 
 Direction didn't close the whole gap for the smallest model. DeepSeek V4.1 Flash is smaller and much cheaper, and its film is the weakest of the three, clearly less refined than the one Claude built itself. With Claude directing, it still got all the way from the valley to the inside of a cell, and for a model that size I find the result amazing. I think more passes would improve it further, but I haven't tried.
 
-This is one film idea, one team and only my taste, so treat it as my experience and not as proof. My earlier tries without a coordinator aren't in this repository, so you can't compare them side by side here.
+This is one film idea, one team and only my taste, so treat it as my experience and not as proof. I deleted my earlier tries without a coordinator, so I can't show them. The closest I have is [each model's first try in this project](#be-specific-and-deliberate), and even those had Claude's brief to work from.
 
 ## What's in this repository
 
