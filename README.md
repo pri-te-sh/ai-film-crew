@@ -13,17 +13,23 @@
 
 # AI film crew
 
-Can several AI models work together like a small film crew, with one directing and the others building?
+**What happens when a frontier model only directs, and a smaller or less advanced model does the building? How close does the result get to what the frontier model builds by itself?**
+
+We already know that a coordinator and its workers can work together. The question here is what the best model is worth as a director. So we made the same film three ways and compared them:
+
+- **Claude Opus builds it all itself.** This is the film to compare against.
+- **Claude Opus directs, Gemini Neon builds.**
+- **Claude Opus directs, DeepSeek V4.1 Flash builds.** This is a smaller and much cheaper model.
 
 **This is an experiment, done just for fun by an enthusiast.** It isn't a product or a research paper, only a curious person seeing what happens.
 
-Here is the setup. **Claude Opus is the coordinator.** It turns an idea into precise jobs, hands them out, looks at every picture that comes back and sends notes. The **workers** write the code. One kind of worker is Claude itself. Another is **Google Antigravity**, used as a whole, so a job can go to whichever of its models suits it. The newest is **DeepSeek V4.1 Flash**, which works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
+Here is the setup. As the director, **Claude Opus** leaves the scene code to the worker. It turns the idea into precise jobs, looks at every picture that comes back and sends notes. The **workers** write the code. Gemini Neon works through **Google Antigravity**. DeepSeek V4.1 Flash works inside the **DeepSeek Harness** and runs on **Ollama's cloud**. **Google Colab** does the rendering on a rented GPU.
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-**The original idea is Claude's.** Our film follows [a zoom from a redwood forest down to the atoms](https://x.com/claudeai/status/2135097194029949001) that Claude Opus built with code and Anthropic posted on 21 December 2026. All credit for the concept goes to them. We wanted to see how close a small crew of models could get to it.
+**The original idea is Claude's.** Our film follows [a zoom from a redwood forest down to the atoms](https://x.com/claudeai/status/2135097194029949001) that Claude Opus built with code and Anthropic posted on 21 December 2026. All credit for the concept goes to them.
 
-> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So far [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
+> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), by Gemini Neon. Version C, by DeepSeek, is the weakest of the three, and still an amazing result for a smaller, cheaper model. So with Claude directing, one film came out ahead of the one Claude built itself, and one came out behind. More in [our conclusion](#our-conclusion).
 
 <p align="center">
   <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/three-films.webp" alt="All three films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
@@ -41,7 +47,7 @@ Nothing on screen comes from a video or image generator. The workers write Blend
 flowchart TB
     P["<b>A person</b><br/>has the idea, approves renders, judges the film"]
     C["<b>Claude Opus, coordinator</b><br/>writes the jobs, reviews every picture"]
-    W1["<b>Claude, worker</b><br/>writes Blender code"]
+    W1["<b>Claude Opus, on its own</b><br/>builds the film to compare against"]
     W2["<b>Antigravity, worker</b><br/>writes Blender code<br/>Gemini Neon now, other models as needed"]
     W3["<b>DeepSeek Harness, worker</b><br/>writes Blender code<br/>with DeepSeek V4.1 Flash"]
     O["<b>Ollama Cloud</b><br/>runs the DeepSeek V4.1 Flash model"]
@@ -49,7 +55,7 @@ flowchart TB
     D["<b>Local dashboard</b><br/>watch the Antigravity and DeepSeek workers, message them"]
 
     P --> C
-    C -- "one job at a time" --> W1
+    C -- "the same brief" --> W1
     C -- "one job at a time" --> W2
     C -- "one job at a time" --> W3
     W1 -- code --> G
@@ -74,17 +80,17 @@ The film is one unbroken camera move of 40 to 46 seconds. It starts high over a 
 
 **Credit where it's due:** the idea comes from [Anthropic's example film](https://x.com/claudeai/status/2135097194029949001), in which Claude Opus used code to build one continuous zoom from a redwood forest down to the atoms. We measured that film's pacing, brightness and golden light and used the numbers as targets, for Versions A and B partway through and for Version C from the start. Our films take their own route and stop at the cell. All their code is our crew's own, and they use none of the original footage.
 
-We made A and B side by side from the same brief. C came after them, with a brief of its own:
+Version B is the one to compare against: Claude Opus building the film itself. A and C show what the same model gets out of another model by directing it. We made A and B side by side from the same brief. C came after them, with a brief of its own:
 
 | | Version A | Version B | Version C |
 |---|---|---|---|
-| **Who writes the code** | Gemini Neon, through the Antigravity CLI | Claude | DeepSeek V4.1 Flash, through the DeepSeek Harness and Ollama's cloud |
-| **Who directs** | Claude Opus, with asset specs and review notes | Claude directs itself | Claude Opus, with measured targets and review notes |
+| **Who writes the code** | Gemini Neon, through the Antigravity CLI | Claude Opus | DeepSeek V4.1 Flash, through the DeepSeek Harness and Ollama's cloud |
+| **Who directs** | Claude Opus, with asset specs and review notes | Nobody else. Claude Opus reviews its own work | Claude Opus, with measured targets and review notes |
 | **Can see the other versions** | No | No | No |
 | **Rendering** | Colab G4, shared with B | The same Colab G4 | A Colab G4, shared with other work |
 | **The code** | [`gemini/`](films/forest-to-cell/gemini/) | [`claude/`](films/forest-to-cell/claude/) | [`deepseek/`](films/forest-to-cell/deepseek/) |
 
-**This is not a clean benchmark.** Versions A and C get a coordinator's notes and Version B doesn't. The brief changed along the way, the films shared a GPU, and one person judges the outcome. **Version C also had a head start:** [its brief](films/forest-to-cell/deepseek/BRIEF.md) already held the pacing, the light targets and the lessons that the first two films had to find for themselves. Read it as a story about ways of working, not a ranking of models.
+**This is not a clean benchmark.** Versions A and C get a coordinator's notes and Version B doesn't. The brief changed along the way, the films shared a GPU, and one person judges the outcome. **Version C also had a head start:** [its brief](films/forest-to-cell/deepseek/BRIEF.md) already held the pacing, the light targets and the lessons that the first two films had to find for themselves. Read it as one try at the question, not a ranking of models.
 
 ## What we have learned so far
 
@@ -187,15 +193,17 @@ DeepSeek wrote all the scene code. Claude made small fixes in the job scripts, s
 
 ## Our conclusion
 
-**With a stronger model as coordinator, we got a really nice film out of a model that hadn't managed it when we simply asked.**
+**A frontier model can be worth as much directing as it is building. With Claude Opus only directing, Gemini Neon made the film we like best, ahead of the one Claude Opus built itself.**
+
+Gemini Neon hadn't managed that when we simply asked.
 
 That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the finished film shows it. What it needed was a bit more guidance: someone to break the work into small pieces, look hard at every picture, and say exactly what to fix next. Claude Opus did that job, and the result went from paper trees to a finished 46-second film in under eleven hours.
 
 So before deciding that a model can't do something, it may be worth trying a better director.
 
-The third film points the same way. DeepSeek V4.1 Flash is a smaller, cheaper model, and its film is the weakest of the three. With Claude directing, it still got all the way from the valley to the inside of a cell, and for a model that size we find the result amazing. We think more passes would improve it further, but we haven't tried.
+Direction didn't close the whole gap for the smallest model. DeepSeek V4.1 Flash is smaller and much cheaper, and its film is the weakest of the three, clearly less refined than the one Claude built itself. With Claude directing, it still got all the way from the valley to the inside of a cell, and for a model that size we find the result amazing. We think more passes would improve it further, but we haven't tried.
 
-This is one film idea and one team, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, and we never tried DeepSeek without a coordinator, so we can't say how far either would have got on its own.
+This is one film idea, one team and one person's taste, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, and we never tried DeepSeek without a coordinator, so we can't say how far either would have got on its own.
 
 ## What's in this repository
 
