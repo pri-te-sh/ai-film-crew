@@ -1,0 +1,18 @@
+{
+  "exposure_ev": 0.0,
+  "color_gain": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "fade_start_frame": 835,
+  "fade_end_frame": 894,
+  "calibration_frames": {
+    "A": 823,
+    "B": 829,
+    "C": 835
+  },
+  "rounds": 1,
+  "converged": true,
+  "note": "extended opaque cell sheet; frame crossfade 823->836; wall contrast 832-852; spot 836-860 (30% weaker); green 846-878; chloroplasts 852-894"
+}

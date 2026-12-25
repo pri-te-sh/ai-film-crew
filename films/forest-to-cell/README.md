@@ -1,8 +1,8 @@
 # From a forest to a living cell: the code
 
-The final code of both versions of the film, for Blender 5.2.3. There are no models, textures or photos to download, because the code builds everything. The finished films are on the [release page](https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell).
+The final code of all three versions of the film, for Blender 5.2.3. There are no models, textures or photos to download, because the code builds everything. The finished films are on the [release page](https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell).
 
-The code is shown as the workers left it. It was written for these two films, on a Colab G4, and it isn't a tidy library. Neither version has been rendered again from this folder.
+The code is shown as the workers left it. It was written for these films, on a Colab G4, and it isn't a tidy library. No version has been rendered again from this folder.
 
 You need an NVIDIA GPU with ray-tracing cores and plenty of memory. In our runs, one Version B worker used 11 to 16 GB of GPU memory and 13 to 15 GB of system memory.
 
@@ -60,3 +60,43 @@ bash src/film.sh pack full film
 ```
 
 The two halves have to run separately because the scale changes between them. Most of the film used 160 samples, the first frames 256, and the inside of the cell 100.
+
+## Version C, `deepseek/`
+
+Written by DeepSeek V4.1 Flash. `jobs/smooth_curve.py` is Claude's, and Claude also made small fixes in some job scripts.
+
+| Path | What it is |
+|---|---|
+| `BRIEF.md` | The brief DeepSeek worked from, with the lessons of the first two films in it |
+| `src/path.py` | The camera move, 900 m to 20 µm in 1,104 frames |
+| `src/forest_*.py`, `canopy_mist.py`, `render.py`, `valley_render.py` | Valley, trees, the light in the dive, the mist |
+| `src/floor_*.py`, `moss_*.py` | Forest floor, log and moss |
+| `src/micro_*.py` | The moss leaf and the living cell |
+| `src/join_valley.py`, `src/join.py` | The two joins |
+| `jobs/` | Every round's script, plus the three final render jobs |
+| `log/` | [The running log](deepseek/log/README.md), numbers for every turn, and pictures |
+| `work/` | The tuned light and brightness settings that the final render reads |
+
+From inside `deepseek/`, the three final jobs:
+
+```bash
+export BLENDER=/path/to/blender
+bash jobs/valley_final.sh   # frames 1 to 282
+bash jobs/floor_final.sh    # frames 262 to 856
+bash jobs/micro_final.sh    # frames 816 to 1104
+```
+
+Then join the frames, with numpy and Pillow installed, and make the film with ffmpeg:
+
+```bash
+python3 src/join_valley.py --start 1 --end 815 --valley frames/valley --floor frames/floor --out frames/film
+python3 src/join.py --moss frames/floor --rgba frames/micro --opaque frames/micro --out frames/film --start 816 --end 860
+for n in $(seq -f %04g 861 1104); do cp frames/micro/$n.png frames/film/; done
+ffmpeg -framerate 24 -start_number 1 -i frames/film/%04d.png -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 15 film.mp4
+```
+
+Don't run `forest_17.sh`, `forest_18.sh` or `forest_19.sh` first. They are calibration rounds and overwrite `work/dive_light_e16.json`.
+
+Expect a match to the eye, not pixel for pixel. Frames 144 to 204 began rendering while the last calibration was still running, so their mist may differ in brightness by up to about 2%.
+
+`work/dive_light_e16.json` includes Claude's smoothing of frames 205 to 282. To redo it, copy `work/dive_light_e16_f19.json` over it and run `python3 jobs/smooth_curve.py`. The version used is the one it writes as `work/smooth_100000.json`.

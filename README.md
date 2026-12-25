@@ -17,16 +17,16 @@ Can several AI models work together like a small film crew, with one directing a
 
 **This is an experiment, done just for fun by an enthusiast.** It isn't a product or a research paper, only a curious person seeing what happens.
 
-Here is the setup. **Claude Opus is the coordinator.** It turns an idea into precise jobs, hands them out, looks at every picture that comes back and sends notes. The **workers** write the code. One kind of worker is Claude itself. The other is **Google Antigravity**, used as a whole, so a job can go to whichever of its models suits it. **Google Colab** does the rendering on a rented GPU.
+Here is the setup. **Claude Opus is the coordinator.** It turns an idea into precise jobs, hands them out, looks at every picture that comes back and sends notes. The **workers** write the code. One kind of worker is Claude itself. Another is **Google Antigravity**, used as a whole, so a job can go to whichever of its models suits it. The newest is **DeepSeek**. **Google Colab** does the rendering on a rented GPU.
 
 Nothing on screen comes from a video or image generator. The workers write Blender code, and that code builds and films everything.
 
-> **Status, 24 December 2026:** both versions of the first film are finished. You can [download them](#results) and compare. Our favourite is [Version A](#the-verdict), and [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
+> **Status, 24 December 2026:** three versions of the first film are finished. You can [download them](#results) and compare. Of the first two, our favourite is [Version A](#the-verdict). Version C, by DeepSeek, is new and has no verdict yet. So far [our conclusion](#our-conclusion) is that a strong coordinator makes a big difference.
 
 <p align="center">
-  <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/both-films.webp" alt="Both films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
+  <a href="https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell"><img src="assets/three-films.webp" alt="All three films playing side by side, sped up. Each falls from a misty mountain forest to a mossy log, into one moss leaf and on into a living cell." width="100%"></a>
 </p>
-<p align="center"><sub>Both films side by side, each squeezed into ten seconds. Every tree, leaf and cell is made by code. <a href="#results">Play them at normal speed</a>.</sub></p>
+<p align="center"><sub>All three films side by side, each squeezed into ten seconds. Every tree, leaf and cell is made by code. <a href="#results">Play them at normal speed</a>.</sub></p>
 
 ## How the crew works
 
@@ -41,14 +41,17 @@ flowchart TB
     C["<b>Claude Opus, coordinator</b><br/>writes the jobs, reviews every picture"]
     W1["<b>Claude, worker</b><br/>writes Blender code"]
     W2["<b>Antigravity, worker</b><br/>writes Blender code<br/>Gemini Neon now, other models as needed"]
+    W3["<b>DeepSeek, worker</b><br/>writes Blender code"]
     G["<b>Google Colab GPU</b><br/>runs Blender, returns stills and logs"]
     D["<b>Local dashboard</b><br/>watch the Antigravity workers, message them"]
 
     P --> C
     C -- "one job at a time" --> W1
     C -- "one job at a time" --> W2
+    C -- "one job at a time" --> W3
     W1 -- code --> G
     W2 -- code --> G
+    W3 -- code --> G
     G -- "pictures to review" --> C
     P -.-> D
     D -.-> W2
@@ -66,17 +69,17 @@ The film is one unbroken camera move of 40 to 46 seconds. It starts high over a 
 
 The idea comes from [a zoom that Anthropic posted](https://x.com/claudeai/status/2135097194029949001), from a redwood forest down to atoms. Ours takes its own route, stops at the cell, and uses none of that footage. Partway through, we did adjust both versions to follow that film's pacing and golden light more closely.
 
-We made the film twice from the same brief:
+We made A and B side by side from the same brief. C came after them, with a brief of its own:
 
-| | Version A | Version B |
-|---|---|---|
-| **Who writes the code** | Gemini Neon, through the Antigravity CLI | Claude |
-| **Who directs** | Claude Opus, with asset specs and review notes | Claude directs itself |
-| **Can see the other version** | No | No |
-| **Rendering** | Colab G4, shared with B | The same Colab G4 |
-| **The code** | [`gemini/`](films/forest-to-cell/gemini/) | [`claude/`](films/forest-to-cell/claude/) |
+| | Version A | Version B | Version C |
+|---|---|---|---|
+| **Who writes the code** | Gemini Neon, through the Antigravity CLI | Claude | DeepSeek V4.1 Flash, through the DeepSeek Harness and Ollama's cloud |
+| **Who directs** | Claude Opus, with asset specs and review notes | Claude directs itself | Claude Opus, with measured targets and review notes |
+| **Can see the other versions** | No | No | No |
+| **Rendering** | Colab G4, shared with B | The same Colab G4 | A Colab G4, shared with other work |
+| **The code** | [`gemini/`](films/forest-to-cell/gemini/) | [`claude/`](films/forest-to-cell/claude/) | [`deepseek/`](films/forest-to-cell/deepseek/) |
 
-**This is not a clean benchmark.** Version A gets a coordinator's notes and Version B doesn't. The brief also changed along the way, the two films shared one GPU, and one person judged the outcome. Read it as a story about ways of working, not a ranking of models.
+**This is not a clean benchmark.** Versions A and C get a coordinator's notes and Version B doesn't. The brief changed along the way, the films shared a GPU, and one person judges the outcome. **Version C also had a head start:** [its brief](films/forest-to-cell/deepseek/BRIEF.md) already held the pacing, the light targets and the lessons that the first two films had to find for themselves. Read it as a story about ways of working, not a ranking of models.
 
 ## What we have learned so far
 
@@ -124,45 +127,56 @@ An agent that works for twenty minutes in silence is hard to trust and harder to
 
 ## Results
 
-Both films at normal speed. Version B is six seconds shorter, so it waits on its last frame.
+All three films at normal speed. Version B is six seconds shorter, so it waits on its last frame.
 
-https://github.com/user-attachments/assets/f3717a77-1c35-4d8a-8f9e-7d7b57d2cd94
+https://github.com/user-attachments/assets/a9a65887-b6c1-47ab-9cd8-9a16b9248642
 
-| | Version A: Gemini Neon, directed by Claude | Version B: Claude |
-|---|---|---|
-| **Finished film** | [1080p, 84 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_gemini_1080p.mp4) · [smaller, 18 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_gemini_small.mp4) | [1080p, 98 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_claude_1080p.mp4) · [smaller, 19 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_claude_small.mp4) |
-| **Length** | 46 s, 1,104 frames, no sound | 40 s, 960 frames, no sound |
-| **Camera distance** | 900 m to 20 µm | 620 m to 20 µm |
-| **How it holds together** | Three sets, joined by two short crossfades | One world, no crossfades |
-| **Jumps or repeated frames** | None found | None found |
-| **Rounds of work** | 22 jobs from Claude, across two Gemini conversations | 4 rounds of stills, reviewed by Claude itself |
-| **Start to finished film** | About 10 h 40 min, of which Gemini was working for about 3 h 45 min | Just under 10 h, about 7 of them the final render |
-| **Final render, logged worker time** | About 46 hours | About 22 hours, repeats included |
-| **Scene code** | About 750 KB of Python, checking scripts included | About 90 KB of Python |
-| **The person's verdict** | The favourite: punchier colours, and a cell that doesn't look mechanical | The better forest: very consistent lighting and objects |
+| | Version A: Gemini Neon, directed by Claude | Version B: Claude | Version C: DeepSeek, directed by Claude |
+|---|---|---|---|
+| **Finished film** | [1080p, 84 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_gemini_1080p.mp4) · [smaller, 18 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_gemini_small.mp4) | [1080p, 98 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_claude_1080p.mp4) · [smaller, 19 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_claude_small.mp4) | [1080p, 118 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_deepseek_1080p.mp4) · [smaller, 17 MB](https://github.com/pri-te-sh/ai-film-crew/releases/download/forest-to-cell/forest_to_cell_deepseek_small.mp4) |
+| **Length** | 46 s, 1,104 frames, no sound | 40 s, 960 frames, no sound | 46 s, 1,104 frames, no sound |
+| **Camera distance** | 900 m to 20 µm | 620 m to 20 µm | 900 m to 20 µm |
+| **How it holds together** | Three sets, joined by two short crossfades | One world, no crossfades | Three sets. One join is hidden in morning mist, the other is a short crossfade on the leaf |
+| **Jumps or repeated frames** | None found | None found | None found |
+| **Rounds of work** | 22 jobs from Claude, across two Gemini conversations | 4 rounds of stills, reviewed by Claude itself | 47 turns, across three DeepSeek conversations |
+| **Start to finished film** | About 10 h 40 min, of which Gemini was working for about 3 h 45 min | Just under 10 h, about 7 of them the final render | About 7 h 40 min, of which DeepSeek was working for about 5 h 25 min, partly side by side. Includes a 30 min wait at a usage limit |
+| **Final render, logged worker time** | About 46 hours | About 22 hours, repeats included | About 3 hours on the clock. We have no worker total |
+| **Scene code** | About 750 KB of Python, checking scripts included | About 90 KB of Python | About 1.15 MB of Python, checking scripts included |
+| **The person's verdict** | The favourite: punchier colours, and a cell that doesn't look mechanical | The better forest: very consistent lighting and objects | Not in yet |
 
-Up to six workers rendered at once on one card, so worker hours are much longer than hours on the clock. The films also slowed each other down, which makes the render times a rough guide only. Together they used about 103 Colab units. We didn't measure the split.
+Up to six workers rendered at once on one card, so worker hours are much longer than hours on the clock. The films also slowed each other down, which makes the render times a rough guide only. Together A and B used about 103 Colab units. We didn't measure the split, and we have no figure for C.
 
 <p align="center">
-  <img src="assets/side-by-side.jpg" alt="Seven pairs of frames, Version A on the left and Version B on the right: the valley, the treetops, the forest floor, the mossy log, the moss leaf, the cells and the inside of one cell." width="100%">
+  <img src="assets/side-by-side.jpg" alt="Seven rows of three frames, Version A on the left, Version B in the middle and Version C on the right: the valley, the treetops, the forest floor, the mossy log, the moss leaf, the cells and the inside of one cell." width="100%">
 </p>
-<p align="center"><sub>Matching moments from the two finished films. Left: Version A. Right: Version B.</sub></p>
+<p align="center"><sub>Matching moments from the three finished films. Left: Version A. Middle: Version B. Right: Version C.</sub></p>
 
 ### The verdict
 
-The person behind the project prefers **Version A, Gemini Neon directed by Claude**. The colours are punchier all the way through, and the cell structure doesn't look very mechanical.
+Between the first two films, the person behind the project prefers **Version A, Gemini Neon directed by Claude**. The colours are punchier all the way through, and the cell structure doesn't look very mechanical.
 
 Version B, Claude's own, did the forest really well. Its lighting and its objects stay consistent, especially among the trees.
 
+Version C hasn't been judged yet.
+
 ### What still looks off
 
-These are Claude's notes, not part of the verdict. In Version A, the treetops in the dive look stiff, like a model set, and the strip of sun on the forest floor has a hard, straight edge. Version A's forest frames also had a clean-up pass after rendering to calm some shimmer. In Version B, the opening is hazy and low in contrast, a pale speckled patch crosses the leaf near the 30-second mark, and the green chloroplasts look smooth and flat at the end.
+These are Claude's notes, not part of the verdict. In Version A, the treetops in the dive look stiff, like a model set, and the strip of sun on the forest floor has a hard, straight edge. Version A's forest frames also had a clean-up pass after rendering to calm some shimmer. In Version B, the opening is hazy and low in contrast, a pale speckled patch crosses the leaf near the 30-second mark, and the green chloroplasts look smooth and flat at the end. In Version C, the trees look clipped and solid, the forest floor is bare, and the light splits into a warm half and a cold blue half. The picture goes nearly blank in the mist for about half a second, the leaf we land on looks like a cut-out, and the cells are neat enough to be a diagram.
 
 ## What it was like
 
 **Claude on its own.** Claude wrote the code, looked at its own test pictures and decided what to fix. It built the whole journey as one connected world early on, then spent four rounds of stills on things like shiny ferns, dark moss and cell walls that looked like plastic. It needed little steering. The person's requests were mostly about where to render, matching the film that inspired it, and skipping the preview to go straight to the final film. The late surprises were small faults between frames, which only showed up once the full render was running.
 
 **Gemini Neon, through Antigravity.** Gemini Neon wrote the scene code, and Claude looked at the renders and wrote the next job. The first big request gave us folded-paper trees and a nearly black forest floor. Smaller jobs changed that: one branch, then the light, then the ground, then the moss, the leaf and the cell. Each came with real measurements and a check to pass. It took 22 jobs, and Claude also tuned the final light, calmed some shimmer and joined the frames. The forest, the moss and the cell are still built by Gemini Neon's own code.
+
+**DeepSeek, through its own harness.** DeepSeek takes correction well. Its first fir branch looked like a thorn bush, and one round of notes turned it into a believable fir. It fixed its own crashes quickly, often within a few minutes. Its weak spot was judging a picture. It built what the words said, and its own checks could all pass while a tree floated in the air. So it needed exact numbers, and someone to look. The hardest part was the light in the dive between the trees, which took about a dozen rounds. Four of those treated symptoms, until Claude asked for three variants side by side and the cause showed at a glance: 522 trees had been told not to cast shadows.
+
+DeepSeek wrote all the scene code. Claude made small fixes in the job scripts, smoothed the last part of the brightness curve and put the film together. About 98% of what DeepSeek read came from the cache, because each conversation was kept going from start to finish.
+
+<p align="center">
+  <img src="assets/deepseek-rounds.jpg" alt="Four pairs of pictures. A bare thorny branch becomes a full fir branch. A nearly black view between treetops becomes a sunlit one. A floating block of moss becomes a log on a forest floor. A cell with jagged strands becomes a softer, glowing one." width="100%">
+</p>
+<p align="center"><sub>Version C, early rounds on the left and later ones on the right. The <a href="films/forest-to-cell/deepseek/log/">running log</a> has every round, failures included.</sub></p>
 
 ## Our conclusion
 
@@ -172,14 +186,14 @@ That doesn't mean Gemini Neon wasn't capable. It is a capable model, and the fin
 
 So before deciding that a model can't do something, it may be worth trying a better director.
 
-This is one film and one team, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, so we can't say how far it would have got without a coordinator.
+We reached this after the first two films. This is one film and one team, so treat it as our experience and not as proof. We didn't let Gemini Neon carry on alone to a finished film, so we can't say how far it would have got without a coordinator.
 
 ## What's in this repository
 
 | Path | What it is |
 |---|---|
 | [`BRIEF.md`](BRIEF.md) | The film brief |
-| [`films/forest-to-cell/`](films/forest-to-cell/) | The final code of both versions, and how to render them |
+| [`films/forest-to-cell/`](films/forest-to-cell/) | The final code of all three versions, how to render them, and the DeepSeek log |
 | [`prompts/`](prompts/) | The first four messages the coordinator sent to Gemini Neon, and what came back |
 | [`render/`](render/) | Blender on Colab: setup, job runner, the shared render queue, and a small GPU benchmark |
 | [`dashboard/`](dashboard/) | The local page for watching and messaging Antigravity workers (macOS, Python standard library only) |
@@ -204,8 +218,8 @@ Give workers a permission list that covers the job folder and nothing else. They
 
 ## Credits and small print
 
-Made with [Claude](https://claude.com), [Google Antigravity](https://antigravity.google), [Blender](https://www.blender.org) and [Google Colab](https://colab.research.google.com).
+Made with [Claude](https://claude.com), [Google Antigravity](https://antigravity.google), [DeepSeek](https://www.deepseek.com), [Ollama](https://ollama.com), [Blender](https://www.blender.org) and [Google Colab](https://colab.research.google.com).
 
-This is a personal project, made for fun. It is not affiliated with, sponsored by or endorsed by Anthropic, Google or the Blender Foundation. Product names belong to their owners.
+This is a personal project, made for fun. It is not affiliated with, sponsored by or endorsed by Anthropic, Google, DeepSeek, Ollama or the Blender Foundation. Product names belong to their owners.
 
 Everything in this repository, including the code, pictures, brief and prompts, is under the [MIT licence](LICENSE), and so are the films on the [release page](https://github.com/pri-te-sh/ai-film-crew/releases/tag/forest-to-cell): use it however you like, and keep the copyright notice. That doesn't cover things we only link to, such as Anthropic's video, or other companies' names.
